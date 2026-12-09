@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>BV Workspace — Operations Dashboard</title>
+<title>BV Dashboard</title>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js"></script>
 <style>
 :root {
@@ -86,48 +86,14 @@ tr:last-child td{border-bottom:none;}
 .progress-bar-wrap{background:var(--surface2);border-radius:20px;height:4px;overflow:hidden;margin:8px 0;}
 .progress-bar{height:100%;background:var(--accent);border-radius:20px;transition:width .3s;}
 .rename-input{background:var(--surface2);border:1px solid var(--accent);border-radius:4px;color:var(--text);padding:3px 6px;font-size:12px;font-family:var(--font);width:100%;}
-
-/* ══ BV Workspace shell additions ══════════════════════════ */
-.sidebar-logo{line-height:1.25;}
-.workspace-label{font-size:9px;letter-spacing:.12em;color:var(--accent2);font-weight:700;text-transform:uppercase;margin:14px 18px 5px;}
-.nav-divider{height:1px;background:var(--border);margin:10px 18px;}
-.workspace-context{display:flex;align-items:center;gap:7px;flex-wrap:wrap;margin:-8px 0 18px;}
-.context-chip{background:var(--surface2);border:1px solid var(--border);color:var(--muted);border-radius:999px;padding:4px 8px;font-size:10.5px;}
-.workspace-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-bottom:16px;}
-.workspace-grid.two{grid-template-columns:1.1fr .9fr;}
-.workspace-metric{min-height:118px;display:flex;flex-direction:column;gap:7px;justify-content:space-between;}
-.workspace-metric strong{font-size:18px;color:var(--text);}
-.workspace-metric .metric-label{color:var(--muted);font-size:10px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;}
-.workspace-notice{border-left:3px solid var(--accent);background:rgba(79,110,247,.08);padding:12px 14px;border-radius:0 var(--radius) var(--radius) 0;font-size:12px;line-height:1.6;color:#cbd5ff;}
-.workspace-notice.warning{border-left-color:var(--yellow);background:rgba(251,191,36,.08);color:#fde7a5;}
-.workspace-section-title{display:flex;justify-content:space-between;align-items:flex-start;gap:12px;margin-bottom:12px;}
-.workspace-section-title p{color:var(--muted);font-size:11px;margin-top:4px;line-height:1.5;}
-.workspace-list{display:grid;gap:8px;margin-top:12px;}
-.workspace-list-item{display:flex;gap:10px;align-items:flex-start;padding:10px;border:1px solid var(--border);border-radius:6px;background:var(--surface2);}
-.workspace-list-item b,.workspace-list-item span{display:block;}.workspace-list-item span{font-size:11px;color:var(--muted);margin-top:2px;}
-.workspace-draft{background:#111522;border:1px solid var(--border);border-radius:6px;padding:14px;min-height:260px;white-space:pre-wrap;font-family:var(--mono);font-size:11.5px;line-height:1.55;color:#d7def3;overflow:auto;}
-.workspace-table-note{font-size:10.5px;color:var(--muted);margin-top:10px;}
-#workspace-write-status{font-size:11px;margin-left:4px;}
-@media(max-width:980px){.workspace-grid{grid-template-columns:repeat(2,minmax(0,1fr));}.workspace-grid.two{grid-template-columns:1fr;}}
-@media(max-width:700px){body{display:block;}.sidebar{position:static;width:100%;height:auto;min-width:0;padding:12px 0;}.main{margin-left:0;max-width:none;padding:16px;}.sidebar-logo{padding-bottom:12px;margin-bottom:6px;}.nav-item{display:inline-flex;width:calc(50% - 2px);padding:8px 12px;}.workspace-label,.nav-divider{margin-left:12px;margin-right:12px;}.workspace-grid{grid-template-columns:1fr;}.form-grid{grid-template-columns:1fr;}}
-
 </style>
 </head>
 <body>
 
 <nav class="sidebar">
-  <div class="sidebar-logo">BV Workspace<span id="nav-subtitle">Operations · Product Tech</span></div>
+  <div class="sidebar-logo">BV Dashboard<span id="nav-subtitle">管理ツール</span></div>
   <div id="sidebar-env-badge" style="margin:0 18px 12px;padding:4px 10px;border-radius:6px;font-size:11px;font-weight:700;text-align:center;"></div>
-  <div class="workspace-label">Workspace</div>
-  <div class="nav-item active" onclick="showPage('overview')">🏠 <span>Overview</span></div>
-  <div class="nav-item" onclick="showPage('assistant')">✨ <span>AI Assistant <small style="color:var(--muted)">Draft only</small></span></div>
-  <div class="nav-item" onclick="showPage('tickets')">🎫 <span>Ticket Center <small style="color:var(--muted)">No Jira write</small></span></div>
-  <div class="nav-item" onclick="showPage('status')">📊 <span>Project Status</span></div>
-  <div class="nav-item" onclick="showPage('knowledge')">📚 <span>Product Knowledge</span></div>
-  <div class="nav-item" onclick="showPage('sources')">🗂️ <span>Reference Sources</span></div>
-  <div class="nav-divider"></div>
-  <div class="workspace-label">Legacy Operations</div>
-  <div class="nav-item" onclick="showPage('settings')">⚙️ <span data-i18n="nav_settings">接続設定</span></div>
+  <div class="nav-item active" onclick="showPage('settings')">⚙️ <span data-i18n="nav_settings">設定</span></div>
   <div class="nav-item" onclick="showPage('vods')">🎬 <span data-i18n="nav_vods">動画管理</span></div>
   <div class="nav-item" onclick="showPage('subtitles')">📄 <span data-i18n="nav_subtitles">字幕管理</span></div>
   <div class="nav-item" onclick="showPage('cpm')">📝 <span data-i18n="nav_cpm">CPM 管理</span></div>
@@ -140,85 +106,8 @@ tr:last-child td{border-bottom:none;}
 
 <main class="main">
 
-<!-- ══ BV Workspace overview ══ -->
-<div id="page-overview" class="page active">
-  <div class="page-title">🏠 BV Workspace</div>
-  <div class="workspace-context" id="workspace-context"></div>
-  <div class="workspace-notice">
-    <b>Unified workspace pilot.</b> The operations dashboard remains available below as a legacy local-operator module. AI, ticket, knowledge and reference-source views are draft/read-only shell features until Company Gateway, SSO and approved connectors are integrated.
-  </div>
-  <div class="workspace-grid" style="margin-top:16px;">
-    <div class="card workspace-metric"><span class="metric-label">Product</span><strong>BlendVision One</strong><span class="badge badge-blue">Selected context</span></div>
-    <div class="card workspace-metric"><span class="metric-label">Legacy API mode</span><strong id="overview-env">Not connected</strong><span class="badge badge-gray">Session-only configuration</span></div>
-    <div class="card workspace-metric"><span class="metric-label">Write protection</span><strong id="overview-write">Safe mode</strong><span class="badge badge-green">Write requests blocked</span></div>
-    <div class="card workspace-metric"><span class="metric-label">Reference sources</span><strong>4 candidates</strong><span class="badge badge-yellow">Approval pending</span></div>
-  </div>
-  <div class="workspace-grid two">
-    <div class="card">
-      <div class="workspace-section-title"><div><div class="card-title">Recommended daily flow</div><p>Keep context visible, create drafts first, and separate legacy operations from Product Tech decisions.</p></div></div>
-      <div class="workspace-list">
-        <div class="workspace-list-item"><span>1</span><div><b>Set context</b><span>Connect an approved QA environment only when a live read is required.</span></div></div>
-        <div class="workspace-list-item"><span>2</span><div><b>Prepare a draft</b><span>Use AI Assistant mock workflow for intake, ticket or customer-response drafts.</span></div></div>
-        <div class="workspace-list-item"><span>3</span><div><b>Human review</b><span>Confirm product facts, owner, recipient, Jira fields and any commitment.</span></div></div>
-        <div class="workspace-list-item"><span>4</span><div><b>Operate only when approved</b><span>Legacy write actions stay blocked unless QA session mode is explicitly enabled.</span></div></div>
-      </div>
-    </div>
-    <div class="card">
-      <div class="card-title">Workspace guardrails</div>
-      <div class="workspace-list">
-        <div class="workspace-list-item"><span>🔒</span><div><b>No persistent API credential</b><span>Connection fields are session-only; clear them when the operator finishes.</span></div></div>
-        <div class="workspace-list-item"><span>📝</span><div><b>Drafts are not actions</b><span>Ticket and customer-response views do not call Jira, Slack, email or a live LLM.</span></div></div>
-        <div class="workspace-list-item"><span>🧩</span><div><b>Minimum context</b><span>Google Sheets and NoteLLM remain source registry entries until owner/security approval.</span></div></div>
-      </div>
-      <div class="btn-row" style="margin-top:16px;"><button class="btn btn-primary" onclick="showPage('assistant')">Open AI Assistant</button><button class="btn btn-secondary" onclick="showPage('settings')">Open Connection Settings</button></div>
-    </div>
-  </div>
-</div>
-
-<!-- ══ AI Assistant (client-side draft prototype) ══ -->
-<div id="page-assistant" class="page">
-  <div class="page-title">✨ AI Product Assistant <span class="badge badge-yellow">Draft only · no live LLM</span></div>
-  <div class="workspace-context" id="assistant-context"></div>
-  <div class="workspace-grid two">
-    <div class="card">
-      <div class="card-title">Create a safe draft</div>
-      <div class="form-grid">
-        <div class="form-group"><label>Skill</label><select id="workspace-skill"><option value="intake">bv-intake-radar</option><option value="ticket">bv-ticket-writer</option><option value="triage">bv-tech-triage</option><option value="response">bv-customer-response</option><option value="status">bv-status-pulse</option><option value="knowledge">bv-product-knowledge</option></select></div>
-        <div class="form-group"><label>Audience</label><select id="workspace-audience"><option>Internal Slack</option><option>External Email</option><option>Customer Q&A</option></select></div>
-        <div class="form-group full"><label>Request / context</label><textarea id="workspace-request" rows="9" placeholder="例：お客様が視聴レポートを CSV 形式で出力できるか確認したい。"></textarea><span class="hint">Do not paste credentials, personal data, unapproved raw logs or contract information.</span></div>
-      </div>
-      <div class="btn-row" style="margin-top:16px;"><button class="btn btn-primary" onclick="generateWorkspaceDraft()">Generate local mock draft</button><button class="btn btn-secondary" onclick="clearWorkspaceDraft()">Clear</button></div>
-    </div>
-    <div class="card"><div class="card-title">Draft output <span class="badge badge-yellow">Not sent / not submitted</span></div><pre class="workspace-draft" id="workspace-draft-output">Select a Skill and create a local draft. No LLM, Jira, Slack, Email or external connector is called.</pre></div>
-  </div>
-</div>
-
-<!-- ══ Ticket Center ══ -->
-<div id="page-tickets" class="page">
-  <div class="page-title">🎫 Jira Ticket Center <span class="badge badge-yellow">Draft only</span></div>
-  <div class="card"><div class="card-title">Draft queue</div><div class="table-wrap"><table><thead><tr><th>Draft</th><th>Classification</th><th>Evidence status</th><th>Owner</th><th>Action</th></tr></thead><tbody><tr><td>Viewing-report export request</td><td><span class="badge badge-blue">Feature Request</span></td><td>Customer statement only</td><td>TODO — confirm</td><td><button class="btn btn-xs btn-secondary" onclick="showPage('assistant')">Prepare draft</button></td></tr><tr><td>Playback stop report</td><td><span class="badge badge-gray">Unknown</span></td><td>Reproduction details missing</td><td>Product Tech</td><td><button class="btn btn-xs btn-secondary" onclick="showPage('assistant')">Triage draft</button></td></tr></tbody></table></div><p class="workspace-table-note">This workspace does not know the actual BV Jira project, issue type, field mapping, priority or workflow yet. It will never submit an issue from this page.</p></div>
-</div>
-
-<!-- ══ Project Status ══ -->
-<div id="page-status" class="page">
-  <div class="page-title">📊 Project Status</div>
-  <div class="workspace-grid two"><div class="card"><div class="card-title">Pending items</div><div class="table-wrap"><table><thead><tr><th>Item</th><th>Owner</th><th>Next action</th></tr></thead><tbody><tr><td>Confirm BV Jira template</td><td>TODO — confirm</td><td>Obtain approved field schema</td></tr><tr><td>Gateway capability check</td><td>IT / Security</td><td>Confirm authentication, streaming and tool calling</td></tr><tr><td>Google Sheets + NoteLLM policy</td><td>Data owner</td><td>Approve allowed fields and context scope</td></tr></tbody></table></div></div><div class="card"><div class="card-title">Current blockers</div><div class="workspace-list"><div class="workspace-list-item"><span>⚠️</span><div><b>Connector approval pending</b><span>Company Gateway, Jira, Slack, Google Sheets and NoteLLM must remain inactive until approved.</span></div></div><div class="workspace-list-item"><span>⚠️</span><div><b>Product knowledge corpus pending</b><span>Unknown remains the required answer when an approved source is unavailable.</span></div></div><div class="workspace-list-item"><span>⚠️</span><div><b>Legacy dashboard is direct-API</b><span>Use only an explicitly configured QA session and preserve the write guard.</span></div></div></div></div></div>
-</div>
-
-<!-- ══ Product Knowledge ══ -->
-<div id="page-knowledge" class="page">
-  <div class="page-title">📚 Product Knowledge</div>
-  <div class="card"><div class="card-title">Approved knowledge boundary</div><div class="workspace-notice warning"><b>Unknown until sourced.</b> No approved BlendVision product knowledge source is loaded in this static dashboard. Do not infer feature behavior from customer requests, prior tickets, or dashboard UI behavior.</div><div class="workspace-list" style="margin-top:16px;"><div class="workspace-list-item"><span>✓</span><div><b>Allowed later</b><span>Approved, versioned product documents with source owner, product/module, version coverage and review date.</span></div></div><div class="workspace-list-item"><span>×</span><div><b>Not authoritative</b><span>Meeting notes, customer statements, unverified tickets and this dashboard’s legacy workflows.</span></div></div></div></div>
-</div>
-
-<!-- ══ Reference Sources ══ -->
-<div id="page-sources" class="page">
-  <div class="page-title">🗂️ Reference Sources <span class="badge badge-yellow">Registry only</span></div>
-  <div class="card"><div class="card-title">Candidate sources</div><div class="table-wrap"><table><thead><tr><th>Source</th><th>Mode</th><th>Context policy</th><th>Status</th></tr></thead><tbody><tr><td>Google Sheet 01 / 02 / 03</td><td>Read-only OAuth proposed</td><td>Field allowlist required</td><td><span class="badge badge-yellow">Pending owner + IT approval</span></td></tr><tr><td>NoteLLM notes</td><td>Per-user, selected note only</td><td>Preview + redaction required</td><td><span class="badge badge-yellow">Pending security + OAuth</span></td></tr><tr><td>Product knowledge source</td><td>Approved retrieval only</td><td>Version/citation required</td><td><span class="badge badge-gray">Not registered</span></td></tr></tbody></table></div><p class="workspace-table-note">A registry entry does not grant access, connector permission, LLM context permission or write permission. New sources require the Reference Source Registration Draft and owner/security approval.</p></div>
-</div>
-
 <!-- ══ 設定 ══ -->
-<div id="page-settings" class="page">
+<div id="page-settings" class="page active">
   <div class="page-title" id="page-title-settings" data-i18n="settings_title">⚙️ 設定</div>
   <div class="card">
     <div class="card-title" data-i18n="api_title">API 認証情報（メイン接続先）</div>
@@ -233,7 +122,7 @@ tr:last-child td{border-bottom:none;}
       <div class="form-group">
         <label data-i18n="baseurl_label">API Base URL</label>
         <div style="display:flex;gap:8px;align-items:center;">
-          <input type="text" id="s-base-url" value="" placeholder="QA API base URL only" oninput="updateEnvBadge()" style="flex:1;">
+          <input type="text" id="s-base-url" value="https://api.one.blendvision.com" oninput="updateEnvBadge()" style="flex:1;">
           <span id="env-badge" style="font-size:11px;font-weight:700;padding:3px 8px;border-radius:5px;white-space:nowrap;"></span>
         </div>
       </div>
@@ -242,10 +131,6 @@ tr:last-child td{border-bottom:none;}
       <button class="btn btn-primary" onclick="saveSettings()"><span data-i18n="btn_save">💾 保存</span></button>
       <button class="btn btn-secondary" onclick="testConnection()"><span data-i18n="btn_test">🔗 接続テスト</span></button>
       <span id="conn-status" style="font-size:12px;color:var(--muted);"></span>
-    </div>
-    <div class="workspace-notice warning" style="margin-top:16px;">
-      <b>Legacy local-operator connection.</b> API credentials live only in this browser session. Direct write requests are blocked by default; production/unknown-environment writes are always blocked. <span id="workspace-write-status">Safe mode is ON.</span>
-      <div class="btn-row" style="margin-top:10px;"><button class="btn btn-secondary btn-sm" onclick="enableQaWriteMode()">Enable QA write review for this session</button><button class="btn btn-danger btn-sm" onclick="clearSessionCredentials()">Clear session credentials</button></div>
     </div>
   </div>
   <div class="card">
@@ -1277,14 +1162,14 @@ const I18N = {
     vod_search_ph:'🔍 動画名を検索...',
   }
 };
-let currentLang = sessionStorage.getItem('bv_ui_lang') || 'zh';
+let currentLang = localStorage.getItem('bv_ui_lang') || 'zh';
 function t(key, ...args){
   const v = I18N[currentLang]?.[key] || I18N['zh']?.[key] || key;
   return typeof v === 'function' ? v(...args) : v;
 }
 function setLang(lang){
   currentLang = lang;
-  sessionStorage.setItem('bv_ui_lang', lang);
+  localStorage.setItem('bv_ui_lang', lang);
   applyLang();
   // 現在表示中のページのテーブルを再描画
   const activePage = document.querySelector('.page.active')?.id;
@@ -1326,9 +1211,9 @@ function applyLang(){
 }
 
 // ════ CONFIG ════════════════════════════════════════════
-const BASE = () => (cfg('base_url') || '').replace(/\/$/, '');
+const BASE = () => cfg('base_url') || 'https://api.one.blendvision.com';
 const HDR = () => ({ 'Content-Type':'application/json', 'Authorization':`Bearer ${cfg('token')}`, 'x-bv-org-id':cfg('org_id') });
-function cfg(k){ return sessionStorage.getItem('bv_'+k)||''; }
+function cfg(k){ return localStorage.getItem('bv_'+k)||''; }
 
 // 文字列類似度（0〜1）- Levenshtein ベース
 function strSimilarity(a, b){
@@ -1359,16 +1244,15 @@ function fuzzyFindInMap(map, searchKey, threshold=0.8){
   }
   return best;
 }
-function setCfg(k,v){ sessionStorage.setItem('bv_'+k,v); }
+function setCfg(k,v){ localStorage.setItem('bv_'+k,v); }
 
 const SETTINGS_KEYS = ['token','org_id','site_id','lang','base_url','sum_format','sum_type','sum_length','prod_token','prod_org_id','prod_site_id'];
 const SETTINGS_IDS  = ['s-token','s-org-id','s-site-id','s-lang','s-base-url','s-sum-format','s-sum-type','s-sum-length','s-prod-token','s-prod-org-id','s-prod-site-id'];
 
 function saveSettings(){
   SETTINGS_KEYS.forEach((k,i)=>{ const el=document.getElementById(SETTINGS_IDS[i]); if(el) setCfg(k,el.value.trim()); });
-  toast('このブラウザセッションにのみ保存しました','success');
+  toast('設定を保存しました','success');
   updateEnvBadge();
-  refreshWorkspaceContext();
 }
 function loadSettings(){
   SETTINGS_KEYS.forEach((k,i)=>{ const v=cfg(k); const el=document.getElementById(SETTINGS_IDS[i]); if(v&&el) el.value=v; });
@@ -1378,15 +1262,14 @@ function loadSettings(){
 function updateEnvBadge(){
   const url=(cfg('base_url')||document.getElementById('s-base-url')?.value||'').toLowerCase();
   const isQa=url.includes('qa');
-  const isProd=!!url&&!isQa;
-  const label = !url ? '' : (isQa ? '🟢 QA' : '🔴 PROD / UNKNOWN');
+  const label = url ? (isQa?'🟢 QA':'🔴 PROD') : '';
   const bg = isQa ? 'rgba(34,197,94,.15)' : 'rgba(248,113,113,.15)';
   const fg = isQa ? '#4ade80' : '#f87171';
   const badge=document.getElementById('env-badge');
   if(badge){ badge.textContent=label; badge.style.background=bg; badge.style.color=fg; }
   const sideBadge=document.getElementById('sidebar-env-badge');
   if(sideBadge){
-    sideBadge.textContent = url ? `${label}${isQa?'':' ⚠️ direct writes are blocked'}` : '';
+    sideBadge.textContent = url ? `${label}${isQa?'':' ⚠️注意'}` : '';
     sideBadge.style.background=bg; sideBadge.style.color=fg;
     sideBadge.style.display = url ? 'block' : 'none';
   }
@@ -2868,82 +2751,12 @@ function sumType(){
   return map[v]||'SUMMARY_CONTENT_TYPE_GENERAL';
 }
 
-
-// ════ BV WORKSPACE SAFETY + DRAFT SHELL ═══════════════════
-let workspaceWriteMode=false;
-const nativeWorkspaceFetch=window.fetch.bind(window);
-function workspaceUrl(input){
-  if(typeof input==='string') return input;
-  if(input && typeof input.url==='string') return input.url;
-  return String(input||'');
-}
-function isQaWorkspaceUrl(rawUrl){ return /qa/i.test(rawUrl||''); }
-window.fetch=async function workspaceGuardedFetch(input,init={}){
-  const method=String(init?.method||'GET').toUpperCase();
-  if(['POST','PUT','PATCH','DELETE'].includes(method)){
-    const url=workspaceUrl(input);
-    if(!workspaceWriteMode) throw new Error('BV Workspace Safe Mode blocks all write requests. Enable QA write review in Connection Settings first.');
-    if(!isQaWorkspaceUrl(url)) throw new Error('BV Workspace blocks direct writes outside an explicitly QA URL. Production, unknown environments and signed uploads are not permitted.');
-    if(!window.confirm(`QA write review\nMethod: ${method}\nTarget: ${url}\n\nContinue with this single request?`)) throw new Error('Write request cancelled by user.');
-  }
-  return nativeWorkspaceFetch(input,init);
-};
-function enableQaWriteMode(){
-  const base=BASE();
-  if(!base||!isQaWorkspaceUrl(base)){ toast('QA API Base URL を設定してから有効化してください','error'); return; }
-  if(!window.confirm('QA 環境のみの書き込み確認モードを、このブラウザセッションに限って有効化します。各 write request ごとに確認が必要です。続けますか？')) return;
-  workspaceWriteMode=true;
-  refreshWorkspaceContext();
-  toast('QA write review mode enabled. Production writes remain blocked.','success');
-}
-function clearSessionCredentials(){
-  if(!window.confirm('このブラウザセッションに保存された BV 接続情報を消去します。続けますか？')) return;
-  SETTINGS_KEYS.forEach(k=>sessionStorage.removeItem('bv_'+k));
-  workspaceWriteMode=false;
-  document.querySelectorAll('#page-settings input, #page-settings select').forEach(el=>{ if(el.id==='s-base-url') el.value=''; else if(el.id!=='s-lang') el.value=''; });
-  updateEnvBadge(); refreshWorkspaceContext();
-  toast('Session credentials cleared.','success');
-}
-function escapeWorkspaceText(v){ return String(v||'').replace(/[&<>]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;'}[c])); }
-function workspaceChips(){
-  const base=BASE();
-  const env=!base?'Not connected':(isQaWorkspaceUrl(base)?'QA':'PROD / UNKNOWN');
-  return [['Product','BlendVision One'],['Organization',cfg('org_id')||'Not selected'],['Environment',env],['Mode',workspaceWriteMode?'QA review enabled':'Safe mode']]
-    .map(([k,v])=>`<span class="context-chip">${k}: ${escapeWorkspaceText(v)}</span>`).join('');
-}
-function refreshWorkspaceContext(){
-  const chips=workspaceChips();
-  ['workspace-context','assistant-context'].forEach(id=>{const el=document.getElementById(id);if(el)el.innerHTML=chips;});
-  const base=BASE(); const env=!base?'Not connected':(isQaWorkspaceUrl(base)?'QA':'PROD / UNKNOWN');
-  const envEl=document.getElementById('overview-env'); if(envEl)envEl.textContent=env;
-  const writeEl=document.getElementById('overview-write'); if(writeEl)writeEl.textContent=workspaceWriteMode?'QA review':'Safe mode';
-  const status=document.getElementById('workspace-write-status'); if(status)status.textContent=workspaceWriteMode?'QA review is enabled; each request needs confirmation.':'Safe mode is ON.';
-}
-function clearWorkspaceDraft(){ document.getElementById('workspace-request').value=''; document.getElementById('workspace-draft-output').textContent='Select a Skill and create a local draft. No LLM, Jira, Slack, Email or external connector is called.'; }
-function generateWorkspaceDraft(){
-  const skill=document.getElementById('workspace-skill').value;
-  const audience=document.getElementById('workspace-audience').value;
-  const request=(document.getElementById('workspace-request').value||'').trim();
-  const safe=request||'No request supplied.';
-  const drafts={
-    intake:`## Intake Summary\n- Classification: Unknown (Inferred)\n- Customer / stakeholder request: ${safe}\n- Confirmed: Request was provided to this draft tool only.\n- Missing information: Product module, environment, version, reproduction evidence and business impact.\n- Safe next action: Confirm approved product documentation before routing.\n- Non-commitment: No delivery date, availability or commercial term is confirmed.`,
-    ticket:`# Jira Draft — Not Submitted\n- Target project: TODO — confirm actual BV Jira project\n- Issue type: TODO — confirm actual BV issue type\n- Classification: TODO — confirm\n\n## Background\n${safe}\n\n## Requirement\nTODO — clarify requested customer outcome.\n\n## Acceptance Criteria\n- [ ] TODO — write after product owner confirmation.\n\n## Approval Required\nAn authorized reviewer must confirm fields, owner, priority and exact submission payload.`,
-    triage:`## Triage Result\n### Confirmed observations\n- Report received: ${safe}\n### Hypotheses (not verified)\n| Hypothesis | Basis | Confidence | Confirmation step |\n| --- | --- | --- | --- |\n| Configuration / environment mismatch | Insufficient evidence | Low | Confirm product, version, environment and reproduction |\n### Required next checks\n- Timestamp/timezone, content ID, client/device, error/correlation ID and reproducible steps.\n### Recommendation\nUnknown — do not diagnose root cause.`,
-    response:`件名：お問い合わせ内容の確認について\n\nいつもお世話になっております。\nお問い合わせを受領いたしました。\n\nご要望の動作が現在のご利用環境でサポートされているかについて、関係チームにて確認のうえ、改めてご案内します。\n\n現時点では、機能提供時期や対応可否は未確定です。\n\n---\nDraft — Not sent. Recipient, product wording and commitments require internal review.`,
-    status:`# Product Tech Status Pulse\n## Confirmed progress\n- BV Workspace shell is available; legacy operations remain separated.\n## Pending items\n| Item | Owner | Next action |\n| --- | --- | --- |\n| Product knowledge source | TODO — confirm | Register approved documents |\n| Jira template | Product Management | Confirm field schema |\n| Connector review | IT / Security | Confirm Gateway and OAuth policy |\n## Blockers / risks\n- Live connectors are not active.\n## Decisions required\n- Confirm permitted data fields for AI context.`,
-    knowledge:`## Product Knowledge Answer\n- Answer: Unknown\n- Applicability: TODO — product/version/environment not supplied.\n- Evidence: No approved product knowledge source is connected to this static dashboard.\n- Limitations: Do not infer behavior from requests, meetings or legacy UI.\n- Open verification needed: Approved product source and owner confirmation.`
-  };
-  document.getElementById('workspace-draft-output').textContent=`Skill: ${skill}\nAudience: ${audience}\nMode: local draft only\n\n${drafts[skill]}`;
-}
-// ════ END BV WORKSPACE SHELL ═════════════════════════════
-
 // ════ NAVIGATION ═════════════════════════════════════════
 function showPage(name){
   document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));
   document.querySelectorAll('.nav-item').forEach(n=>n.classList.remove('active'));
   document.getElementById('page-'+name).classList.add('active');
   document.querySelectorAll('.nav-item').forEach(n=>{ if(n.getAttribute('onclick')?.includes(`'${name}'`)) n.classList.add('active'); });
-  if(name==='overview'||name==='assistant') refreshWorkspaceContext();
   if(name==='vods') loadVods();
   if(name==='subtitles') loadSubVods();
   if(name==='cpm') { /* loadQuizVods は手動ボタンで */ }
@@ -7044,7 +6857,6 @@ async function executeReencode(){
 // ════ INIT ═══════════════════════════════════════════════
 loadSettings();
 applyLang();
-refreshWorkspaceContext();
 </script>
 </body>
 </html>

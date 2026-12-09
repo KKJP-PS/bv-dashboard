@@ -1,9 +1,7 @@
 # BV Dashboard
 
-Static BlendVision operations dashboard pilot.
+BlendVision operations dashboard.
 
-## Important
+## Deployment note
 
-This public repository contains only the static dashboard source and no API credentials, browser storage, customer exports, downloaded assets, or environment files. Operators are responsible for entering only authorized connection information and following company operational procedures.
-
-The long-term internal version should use company-managed authentication and server-side access controls.
+This repository currently publishes a static GitHub Pages site. A static public site cannot enforce a real login or protect source code, API endpoints, or browser-delivered content. Before storing credentials, customer data, or internal-only logic, move the dashboard to company-approved internal hosting with company SSO and server-side access controls.
