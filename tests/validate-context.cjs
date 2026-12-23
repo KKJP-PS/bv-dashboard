@@ -9,7 +9,7 @@ check(cpm.includes('inWorkspace=onCpm||onCompare')&&cpm.includes("compare.setAtt
 check(ui.includes('function renderTargetContext()')&&ui.includes("text('local-target-name',p.name)"),'Active identity is not derived from the saved profile');
 check(ui.includes("if(!tokens.get(p.id))missing.push(words.token)")&&ui.includes('if(needsSite&&!p.siteId)missing.push(words.site)'),'Missing token obscures missing CPM Site');
 check(ui.includes('連線修改尚未儲存')&&ui.includes('draftChanged()'),'Unsaved organization identity is not marked');
-check(ui.includes('自行命名')&&ui.includes('API で確認した組織名ではありません'),'Profile name is misrepresented as verified organization identity');
+check(ui.includes('本工具不自動驗證')&&ui.includes('API で自動確認した名前ではありません'),'Profile name is misrepresented as verified organization identity');
 check(ui.includes('prodMissing.push(words.org)')&&ui.includes('prodMissing.push(words.site)'),'Comparison does not identify secondary missing fields');
 check(css.includes('#local-target-context[data-env=prod]')&&css.includes('#local-target-name')&&css.includes('overflow-wrap:anywhere'),'Organization target lacks environment or full-ID layout');
 console.log(`Validated ${checks} navigation names, comparison placement, saved organization identity and missing-credential checks. No API calls.`);
