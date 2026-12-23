@@ -1,0 +1,17 @@
+{
+  "library": "JSZip",
+  "version": "3.10.1",
+  "license_choice": "MIT",
+  "files": [
+    {
+      "file": "jszip-3.10.1.min.js",
+      "source": "https://raw.githubusercontent.com/Stuk/jszip/v3.10.1/dist/jszip.min.js",
+      "sha256": "acc7e41455a80765b5fd9c7ee1b8078a6d160bbbca455aeae854de65c947d59e"
+    },
+    {
+      "file": "JSZIP-LICENSE.markdown",
+      "source": "https://raw.githubusercontent.com/Stuk/jszip/v3.10.1/LICENSE.markdown",
+      "sha256": "566c953c6090b1218ca6217dd7359d45dde46581968586dc607d59a78af6a9c4"
+    }
+  ]
+}

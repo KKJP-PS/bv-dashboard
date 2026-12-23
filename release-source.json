@@ -1,0 +1,28 @@
+{
+  "version": "2.0",
+  "previousMain": "d8d5ecbcd10fd25c210bf400432d99f64cb43b5f",
+  "previousTag": "bv-dashboard-v1-before-2.0-2026-12-23",
+  "previousIndexSha256": "56d513e7a22729532a42d8d34081b87c7defc66ddc5254d4e2f5a50f0b4d9c7a",
+  "validatedRuntimeSnapshot": {
+    "index.html": "27b1bed5adc691cd98d097686715e3e888f3b09d063fb51ceb61bad0a5dbfc58",
+    "assets/profile-model.js": "1e903eacc810ab606a22950ad31aa012118043475dfb8cc5020a877a44e2cb06",
+    "assets/legacy-i18n.js": "bb9e880d45b0a561cfe89ce21658f027d57aa7ef6aed8e8d175c3bbba38e015b",
+    "assets/pilot-safety.js": "8e06884b551e82448475b30fceebc8a32d86fb3fb61e77cbf4b352b79c331770",
+    "assets/local-ui.js": "1365201e1b1caa4c3b0e229a45566d9ad6819faa549ed2a610ae803932e3c419",
+    "assets/local-ui.css": "0ec4251b5d73eb39ed4cd32c2ae36bb6022557a74333a10aab8586cf4019ee93",
+    "assets/readability-ui.css": "6fc4496cb3f727b3f6f581f6998794f0db1ad6c643024d57423c9d0f51da9bb6",
+    "assets/cpm-ui.js": "4b6df5e00a602b0128eae125a4bbd30f172074b4d8b6eef6a2fef141643bfec2",
+    "assets/cpm-ui.css": "40fd56b66fcbb5b4dd2353fd04cb5f3238df079f0e746b52db1856695be284cb",
+    "assets/media-ui.js": "1ca6415ccc6e9b50841990b4aa752c1c1395180bc235f6965c0a3e30b7b5474e",
+    "assets/media-ui.css": "e60985c219747f2ebb7e76febbfacad827d5bc1d266fbfb20a0d36c339e02e3e",
+    "assets/completion-scanner.js": "ff0e30dbe22b8223a56cfac2d5760d3f6fe42357b4e0fce8b8925539b0e98bb3",
+    "assets/completion-model.js": "f61e5962d802ea5347aa185ae01c81291b5bcb5280a359ebbce81f0521d15ee6",
+    "assets/completion-ui.js": "03d5b3d9a1d7c4335135de5a81647668499a360f1185d2ab55835dcecd7fdf17",
+    "assets/vendor/jszip-3.10.1.min.js": "acc7e41455a80765b5fd9c7ee1b8078a6d160bbbca455aeae854de65c947d59e"
+  },
+  "browserChecksOfSource": 896,
+  "browserSuitesOfSource": 12,
+  "note": "The source matches the tested 2.0 snapshot. Published title and public-interface labels are transformed only at build time; no GitLab internal documents included.",
+  "targetRepository": "KKJP-PS/bv-dashboard",
+  "targetUrl": "https://kkjp-ps.github.io/bv-dashboard/"
+}

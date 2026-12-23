@@ -1,1 +1,7 @@
 .DS_Store
+
+/public/
+/output/
+/.playwright-cli/
+__pycache__/
+*.pyc
