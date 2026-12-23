@@ -4,7 +4,7 @@
   "previousTag": "bv-dashboard-v1-before-2.0-2026-12-23",
   "previousIndexSha256": "56d513e7a22729532a42d8d34081b87c7defc66ddc5254d4e2f5a50f0b4d9c7a",
   "validatedRuntimeSnapshot": {
-    "index.html": "04d7eb91451ed3083c072af831f26c7f6795bf6b3d548f3cef9366162ccd8363",
+    "index.html": "51d5673bb5103dde209e74ebf0b793cdb4eb565f9b7a07337f758f0dcb8a0dab",
     "assets/profile-model.js": "1e903eacc810ab606a22950ad31aa012118043475dfb8cc5020a877a44e2cb06",
     "assets/legacy-i18n.js": "bb9e880d45b0a561cfe89ce21658f027d57aa7ef6aed8e8d175c3bbba38e015b",
     "assets/pilot-safety.js": "ff791924266ad223c2165bab76dcc71c90612804ce3886980d7bda7335f051b3",
@@ -18,9 +18,15 @@
     "assets/completion-scanner.js": "ff0e30dbe22b8223a56cfac2d5760d3f6fe42357b4e0fce8b8925539b0e98bb3",
     "assets/completion-model.js": "f61e5962d802ea5347aa185ae01c81291b5bcb5280a359ebbce81f0521d15ee6",
     "assets/completion-ui.js": "baeb82d596993c6958ac5c66cd18ed07593ae8c63b71e4d5f6abfac6f607b67d",
-    "assets/vendor/jszip-3.10.1.min.js": "acc7e41455a80765b5fd9c7ee1b8078a6d160bbbca455aeae854de65c947d59e"
+    "assets/vendor/jszip-3.10.1.min.js": "acc7e41455a80765b5fd9c7ee1b8078a6d160bbbca455aeae854de65c947d59e",
+    "assets/navigation-ui.js": "7a05c7204b552388270ee8abe414f2ab0caec825e2f0fd84bb9c2be410e45077",
+    "assets/navigation-ui.css": "b096d034f8e8d909a275a9f5f47774b65635c2018b05f7f901f4bc5482f4fcac",
+    "assets/cpm-vod-guide.js": "d85cb4f58a6492e1607af40478106213f2afe9c2d1a7beddd7c15911b6d81ab7",
+    "assets/cpm-vod-guide.css": "15b79bbde966fa85e6b0c1c639c484cf8f0e4c181c62a991ea47e264710aefaf",
+    "assets/cpm-vod-actions.js": "83aff070b73ed451ea35badaf77a29f29bb61d9032418d006f23808369d52fa7",
+    "assets/cpm-vod-actions.css": "468097af8cfbd7089ca177ec410679957e0ac43d87730560f5928bdce3d30ac5"
   },
-  "note": "2.0 production-write update. Original snapshot previously passed 896 browser checks; current runtime has new command-scoped Production protection, Org field guidance and a bilingual user guide. See dedicated production validation; do not represent the current runtime as the old snapshot.",
+  "note": "UI-only Home/SOP/modal/batch reordering plus bilingual illustrated licensed-video guide on latest formal Production version. All uiUxProtectedHashes remain unchanged. New static guide adapters preserve native CSV/API handlers and safety controls. Missing name-management entrances use only original guarded commands through BVLocalOperations; original function bodies and payloads unchanged.",
   "targetRepository": "KKJP-PS/bv-dashboard",
   "targetUrl": "https://kkjp-ps.github.io/bv-dashboard/",
   "preProductionRuntimeSnapshot": {
@@ -46,5 +52,23 @@
   "productionBrowserChecks": 54,
   "guideImages": "Synthetic data only; no real account or customer information",
   "previousProductionReadOnlyCommit": "37a99285f39fdb73861c80f71af93e92055675f1",
-  "productionReadOnlyBackupTag": "bv-dashboard-2.0-before-production-writes-2026-12-23"
+  "productionReadOnlyBackupTag": "bv-dashboard-2.0-before-production-writes-2026-12-23",
+  "uiUxBaselineCommit": "d23646d2bc73320802db8cf3ad106c0ffb5c3281",
+  "uiUxProtectedHashes": {
+    "assets/pilot-safety.js": "ff791924266ad223c2165bab76dcc71c90612804ce3886980d7bda7335f051b3",
+    "assets/profile-model.js": "1e903eacc810ab606a22950ad31aa012118043475dfb8cc5020a877a44e2cb06",
+    "assets/legacy-i18n.js": "bb9e880d45b0a561cfe89ce21658f027d57aa7ef6aed8e8d175c3bbba38e015b",
+    "assets/local-ui.js": "2a30b887cb58cc56501ec55007e8b9ed3669992bd65437dba32dab441b792d42",
+    "assets/cpm-ui.js": "756d47c13a5a0c585850e1fd45e047975769ad288bda17a2426f5543a4796027",
+    "assets/cpm-ui.css": "40fd56b66fcbb5b4dd2353fd04cb5f3238df079f0e746b52db1856695be284cb",
+    "assets/media-ui.js": "3af2aac42f86ba853b716bf35779664a3c3d51ae345773648b69eea22e622ff8",
+    "assets/media-ui.css": "e60985c219747f2ebb7e76febbfacad827d5bc1d266fbfb20a0d36c339e02e3e",
+    "assets/completion-scanner.js": "ff0e30dbe22b8223a56cfac2d5760d3f6fe42357b4e0fce8b8925539b0e98bb3",
+    "assets/completion-model.js": "f61e5962d802ea5347aa185ae01c81291b5bcb5280a359ebbce81f0521d15ee6",
+    "assets/completion-ui.js": "baeb82d596993c6958ac5c66cd18ed07593ae8c63b71e4d5f6abfac6f607b67d"
+  },
+  "uiUxBrowserChecks": 118,
+  "licensedVideoGuideBrowserChecks": 50,
+  "licensedVideoActionsBrowserChecks": 40,
+  "currentBrowserChecks": 262
 }

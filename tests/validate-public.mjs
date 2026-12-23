@@ -34,5 +34,5 @@ try{
  const adapter=readFileSync(join(output,'assets/local-ui.js'),'utf8');
  for(const phrase of ['公開介面 · 個人 token 授權','公開UI · 個人tokenで認証','不提供共用帳密'])assert.ok(adapter.includes(phrase),phrase);
  for(const phrase of ['本機預覽 · 不會部署','成員限定','メンバー限定','GitLab 成員限定'])assert.ok(!adapter.includes(phrase),phrase);
- console.log('Public release: verified 23-file allowlist, snapshot and vendor integrity, bilingual public-access labels, no embedded credential patterns, all scripts and unchanged operation core. No real API calls.');
+ console.log('Public release: verified '+siteFiles.length+'-file allowlist, snapshot and vendor integrity, bilingual public-access labels, no embedded credential patterns, all scripts and unchanged operation core. No real API calls.');
 }finally{rmSync(temp,{recursive:true,force:true});}
