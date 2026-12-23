@@ -16,7 +16,7 @@ try{
  const output=join(temp,'public');build(output);
  assert.deepEqual(walk(output).sort(),[...siteFiles,'release.json','.nojekyll'].sort());
  const release=JSON.parse(readFileSync(join(output,'release.json')));
- assert.equal(release.version,'2.0');assert.ok(release.authentication.includes('no shared credentials'));
+ assert.equal(release.version,'2.0');assert.ok(release.authentication.includes('no shared credentials'));assert.ok(release.productionWrites.includes('two-step'));
  for(const file of siteFiles){
   const source=readFileSync(resolve(root,file)),published=readFileSync(join(output,file));
   assert.deepEqual(published,deployedContent(file,source),file);
@@ -34,5 +34,5 @@ try{
  const adapter=readFileSync(join(output,'assets/local-ui.js'),'utf8');
  for(const phrase of ['公開介面 · 個人 token 授權','公開UI · 個人tokenで認証','不提供共用帳密'])assert.ok(adapter.includes(phrase),phrase);
  for(const phrase of ['本機預覽 · 不會部署','成員限定','メンバー限定','GitLab 成員限定'])assert.ok(!adapter.includes(phrase),phrase);
- console.log('Public release: verified 19-file allowlist, snapshot and vendor integrity, bilingual public-access labels, no embedded credential patterns, all scripts and unchanged operation core. No real API calls.');
+ console.log('Public release: verified 23-file allowlist, snapshot and vendor integrity, bilingual public-access labels, no embedded credential patterns, all scripts and unchanged operation core. No real API calls.');
 }finally{rmSync(temp,{recursive:true,force:true});}

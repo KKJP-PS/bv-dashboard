@@ -11,7 +11,7 @@ check(media.includes('global.BVCompletionUI.generateSelected(videos)')&&media.in
 check(media.includes('const before=[...selectedVodIds]')&&media.includes('before.forEach(id=>selectedVodIds.add(id))'),'Single generation loses unrelated selections');
 check(media.includes("for(const id of ids)$(id).checked=false"),'Subtitle execution can include unrelated AI tasks');
 check(media.includes("$('b-subtitle').checked=mode()!=='translate'")&&media.includes("$('b-translate').checked=mode()!=='generate'"),'Generation and translation modes are not mapped to native flags');
-check(media.includes('!writable()')&&media.includes("state.env==='qa'&&state.qaConfirmed"),'Generation is not protected by current QA context');
+check(media.includes('!writable()')&&media.includes("state.env==='qa'&&state.qaConfirmed"),'Generation must retain QA confirmation and explicit Production path');
 check(media.includes('await global.loadSubVods()'),'All-video file matching no longer uses the guarded reader');
 check(media.includes("upload.append(uploadTitle")&&media.includes("$('batch-sub-zone')"),'Batch upload was not moved into the video page');
 check(media.includes('changed&&!clearUpload()'),'Pending files are discarded without confirmation on scope change');

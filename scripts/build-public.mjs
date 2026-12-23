@@ -10,6 +10,7 @@ export const siteFiles = ['index.html',
   'assets/local-ui.js', 'assets/local-ui.css', 'assets/readability-ui.css',
   'assets/cpm-ui.js', 'assets/cpm-ui.css', 'assets/media-ui.js', 'assets/media-ui.css',
   'assets/completion-scanner.js', 'assets/completion-model.js', 'assets/completion-ui.js',
+  'user-guide.html', 'assets/guide/settings.png', 'assets/guide/production-review.png', 'assets/guide/production-verify.png',
   'assets/vendor/jszip-3.10.1.min.js', 'assets/vendor/JSZIP-LICENSE.markdown', 'assets/vendor/provenance.json'];
 const root = fileURLToPath(new URL('..', import.meta.url));
 const hash = contents => createHash('sha256').update(contents).digest('hex');
@@ -18,6 +19,7 @@ const expectedVendor = {
   'assets/vendor/JSZIP-LICENSE.markdown': '566c953c6090b1218ca6217dd7359d45dde46581968586dc607d59a78af6a9c4'
 };
 export function deployedContent(file, bytes) {
+  if(file.endsWith('.png'))return bytes;
   let text = bytes.toString('utf8');
   if (file === 'index.html') {
     assert.ok(text.includes('<title>BV Dashboard · Local Preview</title>'));
@@ -72,7 +74,7 @@ export function build(output) {
   }
   const commit = process.env.CI_COMMIT_SHA || execFileSync('git', ['rev-parse', 'HEAD'], {cwd: root, encoding: 'utf8'}).trim();
   assert.match(commit, /^[a-f0-9]{40,64}$/);
-  writeFileSync(resolve(output, 'release.json'), JSON.stringify({name: 'BV Dashboard', version: '2.0', commit, authentication: 'public interface; user-supplied API token; no shared credentials', sourceHashes: sources, publishedHashes: published}, null, 2) + '\n');
+  writeFileSync(resolve(output, 'release.json'), JSON.stringify({name: 'BV Dashboard', version: '2.0', productionWrites: 'two-step per command, exact Org confirmation, max 10 minutes', commit, authentication: 'public interface; user-supplied API token; no shared credentials', sourceHashes: sources, publishedHashes: published}, null, 2) + '\n');
   writeFileSync(resolve(output, '.nojekyll'), '');
   console.log(`Prepared ${siteFiles.length} allowlisted static files plus release metadata; no credentials, tests, logs or local server scripts.`);
 }

@@ -152,3 +152,14 @@ input:disabled,select:disabled,textarea:disabled{opacity:1;color:#62728a;backgro
 #media-zip-warning{padding:14px;background:#fff8eb;border:1px solid #e5cb9d;border-radius:9px;color:#79501d}
 #media-zip-context{font-weight:600}.media-zip-panel .btn-row{padding-top:16px;border-top:1px solid var(--border)}
 @media(max-width:760px){.media-zip-dialog{padding:12px}.media-zip-panel{padding:22px 18px;max-height:calc(100dvh - 24px)}.media-zip-panel .btn-row>.btn{flex:1 1 auto}}
+/* Production writes: explicit two-step, command-scoped confirmation. */
+.production-write-dialog{position:fixed;inset:0;z-index:12000;background:rgba(13,24,40,.66);display:flex;align-items:center;justify-content:center;padding:24px}
+.production-write-panel{background:#fff;color:#192e49;border:2px solid #be4b30;border-radius:14px;padding:26px;width:640px;max-width:100%;max-height:calc(100dvh - 48px);overflow:auto;box-shadow:0 20px 70px #07132455}
+.production-write-panel h2{font-size:22px;margin:0 0 12px}.production-write-panel h3{font-size:16px;margin:0 0 14px}
+.production-write-panel p{font-size:14px;line-height:1.8;margin:12px 0}.production-write-warning{background:#fff1e8;border:1px solid #e4b99e;color:#812e21;padding:12px;border-radius:8px}
+#production-write-target{font:14px/1.8 ui-monospace,monospace;white-space:pre-wrap;overflow-wrap:anywhere;background:#f3f6fa;border:1px solid #d5dfea;padding:14px;border-radius:8px}
+#production-write-verification{margin:18px 0}#production-write-verification[hidden]{display:none!important}#production-write-org{display:block;width:100%;margin:8px 0 14px;color:#192e49;background:#fff;padding:10px;border:1px solid #8b9ab0;border-radius:7px}
+.production-write-risk{display:flex;align-items:flex-start;gap:10px;line-height:1.8;font-size:14px}.production-write-risk input{flex:none;margin-top:6px}.production-write-panel .btn-row{border-top:1px solid #d6e0eb;padding-top:18px;gap:10px}
+.production-write-panel button[hidden]{display:none!important}.production-write-panel button:disabled{background:#edf0f3!important;color:#677487!important;border-color:#bbc5cf!important}
+.local-guide-link{display:block;color:#dce8f8;text-decoration:none;padding:12px 20px;font-size:14px;margin-top:auto}.local-guide-link:hover{text-decoration:underline}.local-guide-link:focus-visible{outline:3px solid #87b8ff;outline-offset:-3px}
+@media(max-width:760px){.production-write-dialog{padding:12px}.production-write-panel{padding:20px 16px;max-height:calc(100dvh - 24px)}.production-write-panel .btn{flex:1 1 auto}}
