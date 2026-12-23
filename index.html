@@ -2,9 +2,12 @@
 <html lang="ja">
 <head>
 <meta charset="UTF-8">
+<meta name="robots" content="noindex,nofollow">
+<meta name="referrer" content="no-referrer">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>BV Dashboard</title>
-<script src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js"></script>
+<title>BV Dashboard · Local Preview</title>
+<script src="assets/pilot-safety.js?v=20261221-media-finish"></script>
+<script src="assets/vendor/jszip-3.10.1.min.js?v=20261221-media-finish"></script>
 <style>
 :root {
   --bg:#0f1117;--surface:#1a1d27;--surface2:#222536;--surface3:#2a2e42;
@@ -13,7 +16,6 @@
   --green:#34d399;--yellow:#fbbf24;--red:#f87171;--radius:8px;
   --font:'DM Sans',system-ui,sans-serif;--mono:'DM Mono',monospace;
 }
-@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600&family=DM+Mono:wght@400;500&display=swap');
 *{box-sizing:border-box;margin:0;padding:0;}
 body{font-family:var(--font);background:var(--bg);color:var(--text);min-height:100vh;display:flex;font-size:13px;}
 .sidebar{width:200px;min-width:200px;background:var(--surface);border-right:1px solid var(--border);display:flex;flex-direction:column;padding:20px 0;position:fixed;top:0;left:0;height:100vh;z-index:100;}
@@ -87,82 +89,118 @@ tr:last-child td{border-bottom:none;}
 .progress-bar{height:100%;background:var(--accent);border-radius:20px;transition:width .3s;}
 .rename-input{background:var(--surface2);border:1px solid var(--accent);border-radius:4px;color:var(--text);padding:3px 6px;font-size:12px;font-family:var(--font);width:100%;}
 </style>
+<link rel="stylesheet" href="assets/local-ui.css?v=20261221-media-finish">
+<link rel="stylesheet" href="assets/media-ui.css?v=20261221-media-finish">
+<link rel="stylesheet" href="assets/cpm-ui.css?v=20261221-media-finish">
+<link rel="stylesheet" href="assets/readability-ui.css?v=20261221-media-finish">
 </head>
 <body>
 
 <nav class="sidebar">
-  <div class="sidebar-logo">BV Dashboard<span id="nav-subtitle">管理ツール</span></div>
+  <div class="sidebar-logo"><span class="local-brand-mark">BV</span><div>Dashboard<span id="nav-subtitle">營運工作台</span></div></div>
+  <div class="local-nav-caption" data-i18n="local_navigation">工作空間</div>
+  <div class="nav-item active" onclick="showPage('home')">◫ <span data-i18n="local_home">總覽</span></div>
   <div id="sidebar-env-badge" style="margin:0 18px 12px;padding:4px 10px;border-radius:6px;font-size:11px;font-weight:700;text-align:center;"></div>
-  <div class="nav-item active" onclick="showPage('settings')">⚙️ <span data-i18n="nav_settings">設定</span></div>
-  <div class="nav-item" onclick="showPage('vods')">🎬 <span data-i18n="nav_vods">動画管理</span></div>
-  <div class="nav-item" onclick="showPage('subtitles')">📄 <span data-i18n="nav_subtitles">字幕管理</span></div>
-  <div class="nav-item" onclick="showPage('cpm')">📝 <span data-i18n="nav_cpm">CPM 管理</span></div>
-  <div class="nav-item" onclick="showPage('compare')">🔍 <span data-i18n="nav_compare">Prod vs QA</span></div>
-  <div style="margin-top:auto;padding:16px 18px;display:flex;gap:6px;">
-    <button class="btn btn-xs" id="lang-zh" onclick="setLang('zh')" style="flex:1;">繁中</button>
-    <button class="btn btn-xs btn-secondary" id="lang-ja" onclick="setLang('ja')" style="flex:1;">日本語</button>
+  <div class="nav-item active" onclick="showPage('settings')">⚙️ <span data-i18n="local_personal">組織/API設定</span></div>
+  <div class="nav-item" id="local-nav-media" onclick="showPage('vods')">🎬 <span data-i18n="nav_media">影片一覽</span></div>
+  <div class="nav-item local-cpm-parent" id="local-nav-cpm" onclick="showPage('cpm')" aria-controls="local-cpm-submenu" aria-expanded="false">📝 <span data-i18n="nav_cpm">CPM管理</span></div>
+  <div class="local-cpm-submenu" id="local-cpm-submenu" role="group" aria-label="CPM" hidden>
+    <button type="button" class="local-cpm-subitem" id="local-cpm-nav-cpmvod" data-local-cpm-nav="cpmvod" onclick="showPage('cpm/cpmvod')"><span data-i18n="tab_cpmvod">授權影片</span></button>
+    <button type="button" class="local-cpm-subitem" id="local-cpm-nav-program" data-local-cpm-nav="program" onclick="showPage('cpm/program')"><span data-i18n="tab_program">課程管理</span></button>
+    <button type="button" class="local-cpm-subitem" id="local-cpm-nav-outline" data-local-cpm-nav="outline" onclick="showPage('cpm/outline')"><span data-i18n="tab_outline">分類（階層設定）</span></button>
+    <button type="button" class="local-cpm-subitem" id="local-cpm-nav-quiz" data-local-cpm-nav="quiz" onclick="showPage('cpm/quiz')"><span data-i18n="tab_quiz">AI 自動測驗生成</span></button>
+    <button type="button" class="local-cpm-subitem local-cpm-compare" id="local-cpm-nav-compare" data-local-cpm-nav="compare" onclick="showPage('compare')">🔍 <span data-i18n="local_compare_nav">QA／Prod 比較</span></button>
   </div>
+  <div class="local-sidebar-footer"><span class="local-private-dot"></span><span data-i18n="local_browser_only">本機預覽 · 不會部署</span></div>
 </nav>
 
 <main class="main">
 
-<!-- ══ 設定 ══ -->
-<div id="page-settings" class="page active">
-  <div class="page-title" id="page-title-settings" data-i18n="settings_title">⚙️ 設定</div>
-  <div class="card">
-    <div class="card-title" data-i18n="api_title">API 認証情報（メイン接続先）</div>
-    <p style="font-size:11px;color:var(--muted);margin-bottom:12px;" data-i18n="api_hint">ダッシュボードのほぼ全機能はこの接続先に対して読み書きします。QA・Prod どちらを指定しても構いません（Base URL で決まります）。「Prod → QA 全同期」機能だけは、このメイン接続先が QA である必要があります。</p>
-    <div class="form-grid">
-      <div class="form-group full"><label data-i18n="token_label">BV API Token</label><input type="password" id="s-token" placeholder="eyJhbGc...（Bearer不要）"></div>
-      <div class="form-group"><label data-i18n="org_label">Org ID</label><input type="text" id="s-org-id" placeholder="xxxxxxxx-xxxx-..."></div>
-      <div class="form-group"><label data-i18n="site_label">CPM Site ID</label><input type="text" id="s-site-id" placeholder="xxxxxxxx-xxxx-..."></div>
-      <div class="form-group"><label data-i18n="lang_label">デフォルト字幕言語</label>
-        <select id="s-lang"><option value="ja-JP">日本語 (ja-JP)</option><option value="zh-TW">繁體中文 (zh-TW)</option><option value="en-US">English (en-US)</option><option value="ko-KR">한국어 (ko-KR)</option></select>
-      </div>
-      <div class="form-group">
-        <label data-i18n="baseurl_label">API Base URL</label>
-        <div style="display:flex;gap:8px;align-items:center;">
-          <input type="text" id="s-base-url" value="https://api.one.blendvision.com" oninput="updateEnvBadge()" style="flex:1;">
-          <span id="env-badge" style="font-size:11px;font-weight:700;padding:3px 8px;border-radius:5px;white-space:nowrap;"></span>
-        </div>
-      </div>
+<header class="local-header">
+  <div class="local-header-heading"><span class="local-eyebrow" data-i18n="local_workspace">BLENDVISION WORKSPACE</span><h1 id="local-page-heading">總覽</h1><div id="local-header-target" class="local-header-target"></div></div>
+  <div class="local-context-controls">
+    <div class="local-environment-switch" role="group" aria-label="Environment">
+      <button type="button" id="local-env-qa" aria-pressed="true">QA</button><button type="button" id="local-env-prod" aria-pressed="false">Production</button>
     </div>
-    <div class="btn-row" style="margin-top:16px;">
-      <button class="btn btn-primary" onclick="saveSettings()"><span data-i18n="btn_save">💾 保存</span></button>
-      <button class="btn btn-secondary" onclick="testConnection()"><span data-i18n="btn_test">🔗 接続テスト</span></button>
-      <span id="conn-status" style="font-size:12px;color:var(--muted);"></span>
-    </div>
+    <label class="local-profile-picker"><span data-i18n="local_profile">連線 Profile</span><select id="local-active-profile" aria-label="Connection profile"></select></label>
+    <div class="local-language-switch"><button class="btn btn-xs" id="lang-zh" onclick="setLang('zh')">繁中</button><button class="btn btn-xs btn-secondary" id="lang-ja" onclick="setLang('ja')">日本語</button></div>
   </div>
-  <div class="card">
-    <div class="card-title" data-i18n="prod_conn_title">🔄 比較用サブ接続先</div>
-    <p style="font-size:11px;color:var(--muted);margin-bottom:12px;" data-i18n="prod_conn_hint">「Prod vs QA 比較」ページ専用の、もう一方の環境の認証情報です（メイン接続先が QA ならここは Prod、メインが Prod ならここは QA を入れてください）。</p>
-    <div class="form-grid">
-      <div class="form-group full"><label data-i18n="prod_token_label">Prod API Token</label><input type="password" id="s-prod-token" placeholder="Prod の eyJhbGc..."></div>
-      <div class="form-group"><label data-i18n="prod_org_label">Prod Org ID</label><input type="text" id="s-prod-org-id" placeholder="xxxxxxxx-xxxx-..."></div>
-      <div class="form-group"><label data-i18n="prod_site_label">Prod CPM Site ID</label><input type="text" id="s-prod-site-id" placeholder="xxxxxxxx-xxxx-..."></div>
+</header>
+<section class="local-context-strip" id="local-target-context" aria-labelledby="local-target-label">
+  <div class="local-target-identity"><span id="local-context-pill" class="local-env-pill">QA</span><div class="local-target-heading"><span id="local-target-label">目前操作組織</span><strong id="local-target-name">未指定組織</strong><span id="local-target-profile"></span></div><button type="button" class="btn btn-secondary btn-xs" id="local-context-setup" onclick="showPage('settings')">組織/API設定</button></div>
+  <div class="local-target-ids"><strong id="local-org-context">Org 未設定</strong><span id="local-site-context">CPM Site ID 未設定</span></div>
+  <div class="local-target-state"><span id="local-connection-status" role="status" aria-live="polite">尚未連線</span><span id="local-operation-status" class="local-operation-status"></span></div>
+  <p id="local-context-missing" role="status" aria-live="polite"></p>
+  <p id="local-compare-context" hidden></p>
+</section>
+<section id="page-home" class="page">
+  <div class="local-hero"><div><span class="local-kicker" data-i18n="local_pilot">LOCAL PREVIEW / INTERNAL PILOT</span><h2 data-i18n="local_hero_title">讓每天的管理工作更清楚。</h2><p data-i18n="local_hero_desc">先選擇環境與連線，再處理影片、字幕和 CPM。核心操作沿用原始功能。</p><div class="btn-row"><button class="btn btn-primary" onclick="showPage('settings')" data-i18n="local_setup">設定我的連線</button><button class="btn btn-secondary" onclick="showPage('vods')" data-i18n="local_go_vods">開啟影片管理</button></div></div><div class="local-hero-decoration" aria-hidden="true"><div class="local-hero-symbol">BV</div><span>WORKSPACE</span></div></div>
+  <div class="local-stats"><article class="local-stat"><span data-i18n="local_stat_env">目前環境</span><strong id="local-stat-env">QA</strong><small id="local-stat-profile"></small></article><article class="local-stat"><span data-i18n="local_stat_vods">已載入影片</span><strong id="local-stat-vods">—</strong><small data-i18n="local_not_auto">不會自動讀取 API</small></article><article class="local-stat"><span data-i18n="local_stat_subs">字幕頁影片</span><strong id="local-stat-subs">—</strong><small data-i18n="local_current_data">僅顯示本次載入資料</small></article><article class="local-stat"><span data-i18n="local_stat_access">寫入狀態</span><strong id="local-stat-access">保護中</strong><small data-i18n="local_prod_locked">Production 預設禁止寫入</small></article></div>
+  <div class="local-section-heading"><h3 data-i18n="local_daily">日常工作</h3><span data-i18n="local_core_kept">沿用原始操作流程</span></div>
+  <div class="local-work-cards local-work-cards-two"><button class="local-work-card" onclick="showPage('vods')"><span class="local-work-icon">▶</span><h3 data-i18n="nav_media">影片與字幕</h3><p data-i18n="media_home_desc">管理影片、字幕生成／翻譯與檔案作業。</p><span class="local-card-link" data-i18n="local_open_module">開啟模組 →</span></button><button class="local-work-card" onclick="showPage('cpm')"><span class="local-work-icon teal">▦</span><h3 data-i18n="nav_cpm">CPM 管理</h3><p data-i18n="local_cpm_desc">管理課程、授權影片、測驗與分類階層。</p><span class="local-card-link" data-i18n="local_open_module">開啟模組 →</span></button></div>
+  <div class="local-overview-bottom"><div class="card"><div class="card-title" data-i18n="local_quick_check">開始前檢查</div><ol class="local-checklist"><li data-i18n="local_check_env">確認 QA／Production 與 Org／Site。</li><li data-i18n="local_check_token">BV API token 只保留於本次頁面，不會存入 Profile。</li><li data-i18n="local_check_qa">QA 寫入需另行勾選確認；切換環境會撤銷授權。</li></ol></div><div class="card local-release-card"><div class="card-title" data-i18n="local_build_status">本機改版狀態</div><p data-i18n="local_build_note">這是獨立本機版本，不會推送、部署或合併。Prod → QA 全同步已移到個人設定的進階入口。</p><span class="local-build-label" data-i18n="local_preview_label">UI PREVIEW · 核心程式保留</span></div></div>
+</section>
+
+
+<!-- ══ 設定：Profile と API 接続を一つの編集単位にする ══ -->
+<div id="page-settings" class="page">
+  <div class="local-sr-only" id="page-title-settings" data-i18n="local_personal">個人設定</div>
+  <p class="local-settings-intro" data-i18n="local_settings_intro">選擇或新增 Profile，在同一區塊完成連線設定，再儲存並測試。</p>
+  <section class="local-profile-panel card" id="local-profile-panel" aria-labelledby="local-profile-title">
+    <div class="local-section-heading local-profile-heading">
+      <div><h2 class="card-title" id="local-profile-title" data-i18n="local_profile_title">Profile 與 API 連線</h2><p class="local-help" data-i18n="local_profile_hint">一個 Profile 就是一組環境與 API 連線。選擇後，直接編輯下方欄位。</p></div>
+      <button type="button" class="btn btn-secondary btn-sm" id="local-new-profile" data-i18n="local_new_profile">＋ 新增連線 Profile</button>
     </div>
-    <div class="btn-row" style="margin-top:16px;">
-      <button class="btn btn-primary" onclick="saveSettings()"><span data-i18n="btn_save">💾 保存</span></button>
-      <button class="btn btn-secondary" onclick="testProdConnection()"><span data-i18n="btn_test_prod">🔗 Prod 接続テスト</span></button>
-      <span id="prod-conn-status" style="font-size:12px;color:var(--muted);"></span>
+    <div id="local-profile-list" class="local-profile-list" aria-label="Profiles"></div>
+    <div id="local-profile-guidance" class="local-profile-guidance" role="status" aria-live="polite"></div>
+    <div class="local-profile-editor local-connection-identity">
+      <label for="local-profile-name"><span data-i18n="local_profile_name">Profile 名稱</span><input id="local-profile-name" type="text" maxlength="100" autocomplete="off"></label>
+      <label for="local-profile-environment"><span data-i18n="local_environment">環境</span><select id="local-profile-environment" aria-describedby="local-environment-help"><option value="qa">QA</option><option value="prod">Production</option></select></label>
     </div>
-  </div>
-  <div class="card">
-    <div class="card-title" data-i18n="batch_title">バッチ設定</div>
-    <div class="form-grid">
-      <div class="form-group"><label data-i18n="sum_format_label">要約フォーマット</label><select id="s-sum-format"><option value="paragraph">段落</option><option value="bullet">箇条書き</option></select></div>
-      <div class="form-group"><label data-i18n="sum_type_label">要約タイプ</label><select id="s-sum-type"><option value="general">一般 (general)</option><option value="news">ニュース (news)</option><option value="meeting">会議 (meeting)</option><option value="ecommerce">EC商品 (ecommerce)</option></select></div>
-      <div class="form-group"><label data-i18n="sum_length_label">要約長さ</label><select id="s-sum-length"><option value="brief">短い (10)</option><option value="average">普通 (20)</option></select></div>
+    <p class="local-field-help" id="local-environment-help" data-i18n="local_environment_help">環境在建立時指定；切換 QA／Production 請選擇對應的 Profile。</p>
+    <div class="form-grid local-connection-fields">
+      <div class="form-group full"><label for="s-base-url" data-i18n="baseurl_label">API Base URL</label><div class="local-url-input"><input type="url" id="s-base-url" value="https://api.one.blendvision.com" oninput="updateEnvBadge()" autocomplete="off" spellcheck="false" aria-describedby="local-url-help"><span id="env-badge"></span></div><p class="local-field-help" id="local-url-help" data-i18n="local_url_help">已依環境帶入預設 URL；請確認這是本次要連線的 API。</p></div>
+      <div class="form-group"><label for="s-org-id" data-i18n="org_label">Org ID</label><input type="text" id="s-org-id" placeholder="xxxxxxxx-xxxx-..." autocomplete="off" spellcheck="false" aria-describedby="local-org-help"><p class="local-field-help" id="local-org-help" data-i18n="local_org_help">連線時必填，請使用這個環境的 Organization ID。</p></div>
+      <div class="form-group"><label for="s-token" data-i18n="token_label">BV API Token</label><input type="password" autocomplete="off" id="s-token" placeholder="Token（不需加 Bearer）" data-i18n-ph="local_token_ph" aria-describedby="local-token-help"><p class="local-field-help" id="local-token-help" data-i18n="local_token_help">連線時必填；只保留在本頁，重新整理後需再輸入。</p></div>
+      <div class="form-group"><label for="s-site-id" data-i18n="site_label">CPM Site ID</label><input type="text" id="s-site-id" placeholder="xxxxxxxx-xxxx-..." autocomplete="off" spellcheck="false" aria-describedby="local-site-help"><p class="local-field-help" id="local-site-help" data-i18n="local_site_help">使用 CPM／比較功能時填寫；一般影片查詢可先留空。</p></div>
+      <div class="form-group"><label for="s-lang" data-i18n="lang_label">預設字幕語言</label><select id="s-lang"><option value="ja-JP">日本語 (ja-JP)</option><option value="zh-TW">繁體中文 (zh-TW)</option><option value="en-US">English (en-US)</option><option value="ko-KR">한국어 (ko-KR)</option></select></div>
+    </div>
+    <section id="pilot-safety-panel" class="local-write-controls" aria-labelledby="pilot-safety-title">
+      <div class="local-write-heading"><strong id="pilot-safety-title">內部試行版安全範圍</strong><button type="button" class="btn btn-secondary btn-xs" id="pilot-clear-tokens">清除本頁 token</button></div>
+      <label class="local-qa-option" id="local-qa-option"><input type="checkbox" id="pilot-qa-confirm"><span id="pilot-qa-confirm-label"></span></label>
+      <div id="pilot-safety-status" role="status"></div>
+      <details class="local-safety-details"><summary data-i18n="local_safety_details">Token 與寫入保護說明</summary><p id="pilot-safety-summary"></p></details>
+    </section>
+    <details class="local-generation-preferences" id="local-generation-preferences"><summary><span data-i18n="local_generation_title">共用生成預設</span><small data-i18n="local_generation_hint">非必要，所有 Profile 共用</small></summary><div class="local-generation-body"><p class="local-help" data-i18n="local_generation_note">摘要格式、內容類型與長度會與下方連線設定一起儲存。</p><div class="form-grid">
+      <div class="form-group"><label for="s-sum-format" data-i18n="sum_format_label">要約フォーマット</label><select id="s-sum-format"><option value="paragraph">段落</option><option value="bullet">箇条書き</option></select></div>
+      <div class="form-group"><label for="s-sum-type" data-i18n="sum_type_label">要約タイプ</label><select id="s-sum-type"><option value="general">一般 (general)</option><option value="news">ニュース (news)</option><option value="meeting">会議 (meeting)</option><option value="ecommerce">EC商品 (ecommerce)</option></select></div>
+      <div class="form-group"><label for="s-sum-length" data-i18n="sum_length_label">要約長さ</label><select id="s-sum-length"><option value="brief">短い (10)</option><option value="average">普通 (20)</option></select></div>
 
     </div>
-    <div class="btn-row" style="margin-top:16px;"><button class="btn btn-primary" onclick="saveSettings()"><span data-i18n="btn_save">💾 保存</span></button></div>
-  </div>
+    </div></details>
+    <div class="local-connection-actions">
+      <button type="button" class="btn btn-primary" id="local-save-profile-name" onclick="saveSettings()"><span data-i18n="local_save_connection">儲存此 Profile 與連線</span></button>
+      <button type="button" class="btn btn-secondary" onclick="testConnection()"><span data-i18n="local_test_connection">測試已儲存的連線</span></button>
+      <span id="conn-status" role="status" aria-live="polite"></span>
+    </div>
+    <p class="local-save-note" data-i18n="local_profile_note">Profile 名稱、URL、Org／Site 與預設語言一起儲存；API token 不會寫入 Profile。</p>
+  </section>
+  <section class="local-settings-extras" id="local-settings-extras" aria-labelledby="local-extras-title">
+    <div class="local-section-heading"><h2 id="local-extras-title" data-i18n="local_extras_title">比較與進階工具</h2><span data-i18n="local_extras_hint">日常連線不需要設定這一區</span></div>
+    <details class="local-secondary-connection" id="local-secondary-connection"><summary><span data-i18n="local_secondary_title">比較用次要連線</span><small data-i18n="local_secondary_hint">唯讀，取自 Production Profile</small></summary><div class="local-secondary-body"><p class="local-help" data-i18n="local_secondary_note">只供 QA／Production 比較使用。這些欄位自動套用已選擇的 Production Profile；如需修改，請編輯該 Profile，不要在這裡重新輸入。</p><div class="form-grid">
+      <div class="form-group full"><label for="s-prod-token" data-i18n="prod_token_label">Prod API Token</label><input type="password" autocomplete="off" id="s-prod-token" placeholder="Prod の eyJhbGc..." data-i18n-ph="local_prod_token_ph"></div>
+      <div class="form-group"><label for="s-prod-org-id" data-i18n="prod_org_label">Prod Org ID</label><input type="text" id="s-prod-org-id" placeholder="xxxxxxxx-xxxx-..."></div>
+      <div class="form-group"><label for="s-prod-site-id" data-i18n="prod_site_label">Prod CPM Site ID</label><input type="text" id="s-prod-site-id" placeholder="xxxxxxxx-xxxx-..."></div>
+    </div>
+    <div class="btn-row"><button type="button" class="btn btn-secondary btn-sm" id="local-edit-production" data-i18n="local_edit_production">編輯 Production Profile</button><button type="button" class="btn btn-secondary btn-sm" onclick="testProdConnection()"><span data-i18n="local_test_secondary">🔗 Prod 接続テスト</span></button><span id="prod-conn-status" role="status"></span></div></div></details>
+    <details class="local-advanced-tools card" id="local-advanced-tools"><summary><span data-i18n="local_advanced_tools">進階同步工具</span><small data-i18n="local_advanced_hint">低頻使用，預設收合</small></summary><div><p data-i18n="local_sync_hint">Prod → QA 全同步維持原始程式；此入口只是介面整理，不代表額外授權。</p><button type="button" class="btn btn-secondary" id="local-open-sync" data-i18n="local_open_sync">開啟 Prod → QA 進階同步</button></div></details>
+  </section>
 </div>
 
   <!-- 証明書設定モーダル -->
-  <div id="cert-modal" style="display:none;position:fixed;inset:0;background:rgba(0,0,0,.6);z-index:9999;align-items:center;justify-content:center;">
-    <div style="background:var(--surface1);border-radius:12px;padding:24px;width:480px;max-width:90vw;">
-      <div style="font-size:15px;font-weight:600;margin-bottom:16px;">🏆 <span data-i18n="cert_modal_title">証明書設定</span></div>
+  <div id="cert-modal" role="dialog" aria-modal="true" aria-labelledby="local-certificate-heading" aria-describedby="cert-modal-title" style="display:none;position:fixed;inset:0;background:rgba(0,0,0,.6);z-index:9999;align-items:center;justify-content:center;">
+    <div class="local-certificate-dialog" tabindex="-1" style="background:var(--surface);">
+      <div id="local-certificate-heading" class="local-certificate-heading">🏆 <span data-i18n="cert_modal_title">証明書設定</span></div>
       <div style="font-size:12px;color:var(--muted);margin-bottom:12px;" id="cert-modal-title"></div>
       <div class="form-grid">
         <div class="form-group full">
@@ -173,14 +211,14 @@ tr:last-child td{border-bottom:none;}
         </div>
         <div class="form-group full">
           <label data-i18n="cert_template_id_label">Template ID</label>
-          <div style="display:flex;gap:8px;">
+          <div class="local-certificate-presets">
             <input type="text" id="cert-template-id" placeholder="template_id">
             <button class="btn btn-secondary btn-xs" onclick="document.getElementById('cert-template-id').value='1903a7d6-8311-4174-b072-9ffc8beeebef'" style="white-space:nowrap;" data-i18n="btn_preset">プリセット</button>
           </div>
         </div>
         <div class="form-group full">
           <label data-i18n="cert_issuer_id_label">Issuer ID</label>
-          <div style="display:flex;gap:8px;">
+          <div class="local-certificate-presets">
             <input type="text" id="cert-issuer-id" placeholder="issuer_id">
             <button class="btn btn-secondary btn-xs" onclick="document.getElementById('cert-issuer-id').value='772c8921-3ca3-426e-bc44-fb80cd30bd72'" style="white-space:nowrap;" data-i18n="btn_preset">プリセット</button>
           </div>
@@ -198,16 +236,16 @@ tr:last-child td{border-bottom:none;}
     </div>
   </div>
 <div id="page-compare" class="page">
-  <div class="page-title" data-i18n="compare_page_title">🔍 Prod vs QA 比較</div>
+  <div class="page-title" id="local-compare-title">QA／Production 比較</div><aside class="local-sync-only local-sync-context"><strong data-i18n="local_sync_title">進階同步 · QA 目標</strong><p data-i18n="local_sync_scope">主要連線鎖定 QA；Production 僅供讀取。請先設定兩邊 Profile，並在 QA 設定中明確授權寫入。</p><button type="button" class="btn btn-secondary btn-sm" id="local-back-compare" data-i18n="local_back_compare">返回日常比較</button></aside>
   <div class="card">
     <div class="card-title" data-i18n="compare_card_title">📚 Program / Outline → Content 比較</div>
     <p style="font-size:11px;color:var(--muted);margin-bottom:12px;" data-i18n="compare_card_hint" data-i18n-html="1">Prod と QA の Program（Arrangement）と Outline（カテゴリー階層）の Content を比較します。設定ページで Prod Token を先に入力してください。<br>※ API 呼び出し数が多いため数分かかる場合があります。</p>
 
     <!-- 全同期ボタン（メイン） -->
-    <div style="padding:14px;background:rgba(99,102,241,.08);border:1px solid rgba(99,102,241,.3);border-radius:8px;margin-bottom:14px;">
+    <div class="local-sync-only" style="padding:14px;background:rgba(99,102,241,.08);border:1px solid rgba(99,102,241,.3);border-radius:8px;margin-bottom:14px;">
       <div style="font-size:13px;font-weight:600;color:#818cf8;margin-bottom:6px;" data-i18n="full_sync_title">🚀 Prod → QA 全同期</div>
       <p style="font-size:11px;color:var(--muted);margin-bottom:6px;" data-i18n="full_sync_desc" data-i18n-html="1">VOD が QA CMS にアップロード済みであることを確認してから実行してください。<br>② CPM VOD 追加 → ③ Program 作成 → ④ Arrangement 補完 → ⑤ Outline 同期 → ⑥ Thumbnail 同期 を自動実行します。</p>
-      <p style="font-size:11px;color:var(--red);margin-bottom:10px;" data-i18n="full_sync_warn" data-i18n-html="1">⚠️ 設定の Base URL が <b>QA</b>（api.one-qa.kkstream.io）になっていることを必ず確認してください。Prod URL のまま実行すると Prod のデータが上書きされます。</p>
+      <p style="font-size:11px;color:var(--red);margin-bottom:10px;" data-i18n="full_sync_warn" data-i18n-html="1">⚠️ 全同期の書き込み先は <b>QA</b>（api.one-qa.blendvision.io）です。Production は読み取り専用です。QA 書き込み承認がない場合や環境が一致しない場合、書き込みをブロックします。</p>
       <div class="btn-row">
         <button class="btn btn-primary" id="full-sync-btn" onclick="runFullSync()" style="background:linear-gradient(135deg,#6366f1,#8b5cf6);"><span data-i18n="btn_full_sync_run">🚀 全同期実行</span></button>
         <span id="full-sync-status" style="font-size:11px;color:var(--muted);"></span>
@@ -215,7 +253,7 @@ tr:last-child td{border-bottom:none;}
     </div>
 
     <!-- 個別ステップボタン -->
-    <div style="padding:14px;background:var(--surface2);border:1px solid var(--border);border-radius:8px;margin-bottom:14px;">
+    <div class="local-sync-only" style="padding:14px;background:var(--surface2);border:1px solid var(--border);border-radius:8px;margin-bottom:14px;">
       <div style="font-size:12px;font-weight:600;color:var(--muted);margin-bottom:10px;" data-i18n="step_individual_title">個別実行（単独で実行可能）</div>
       <div class="btn-row" style="flex-wrap:wrap;gap:8px;">
         <button class="btn btn-secondary btn-sm" id="step3-btn" onclick="runStep3Only()"><span data-i18n="step3_label">③ Program 作成</span></button>
@@ -232,7 +270,7 @@ tr:last-child td{border-bottom:none;}
       <button class="btn btn-secondary" id="compare-csv-btn" onclick="exportCompareCsv()" style="display:none"><span data-i18n="btn_diff_csv">📥 差分 CSV</span></button>
       <button class="btn btn-secondary" id="compare-missing-csv-btn" onclick="exportMissingOnlyCsv()" style="display:none"><span data-i18n="btn_missing_csv">📥 未存在のみ CSV</span></button>
       <button class="btn btn-secondary" id="vod-match-btn" onclick="runVodMatch()" style="display:none"><span data-i18n="btn_vod_match">🔎 VOD 照合</span></button>
-      <button class="btn btn-secondary" id="sync-arrangement-btn" onclick="runSyncArrangement()" style="display:none"><span data-i18n="btn_sync_arr_only">🔁 Arrangement 補完のみ</span></button>
+      <button class="btn btn-secondary local-sync-only" id="sync-arrangement-btn" onclick="runSyncArrangement()" style="display:none"><span data-i18n="btn_sync_arr_only">🔁 Arrangement 補完のみ</span></button>
       <span id="compare-status" style="font-size:11px;color:var(--muted);"></span>
     </div>
     <div id="compare-summary" style="display:none;margin-bottom:12px;padding:12px;background:var(--surface2);border-radius:6px;font-size:12px;line-height:1.8;"></div>
@@ -252,7 +290,7 @@ tr:last-child td{border-bottom:none;}
           <div style="font-size:12px;font-weight:600;color:var(--yellow);margin-bottom:8px;"><span data-i18n="need_cpm_title">⚠️ VOD はあるが CPM 未登録</span> <span id="need-cpm-count" style="font-size:11px;font-weight:400;"></span></div>
           <p style="font-size:10.5px;color:var(--muted);margin-bottom:8px;" data-i18n="need_cpm_hint">VOD は QA にあります。CPM に追加してから Arrangement に紐付けてください</p>
           <button class="btn btn-sm btn-secondary" onclick="exportNeedCpmCsv()"><span data-i18n="btn_csv">📥 CSV</span></button>
-          <button class="btn btn-sm btn-primary" id="batch-add-cpm-btn" onclick="batchAddMissingToCpm()" style="margin-left:4px;"><span data-i18n="btn_add_cpm_batch">＋ CPM 一括追加</span></button>
+          <button class="btn btn-sm btn-primary local-sync-only" id="batch-add-cpm-btn" onclick="batchAddMissingToCpm()" style="margin-left:4px;"><span data-i18n="btn_add_cpm_batch">＋ CPM 一括追加</span></button>
           <div id="need-cpm-list" style="margin-top:8px;max-height:200px;overflow-y:auto;font-size:11px;"></div>
         </div>
       </div>
@@ -281,7 +319,7 @@ tr:last-child td{border-bottom:none;}
       </table>
     </div>
   </div>
-  <div id="full-sync-log-card" style="display:none;" class="card">
+  <div id="full-sync-log-card" style="display:none;" class="card local-sync-only">
     <div class="card-title" data-i18n="full_sync_log_title">🚀 全同期ログ</div>
     <div id="full-sync-log" style="font-family:var(--mono);font-size:11px;max-height:400px;overflow-y:auto;"></div>
   </div>
@@ -348,7 +386,7 @@ tr:last-child td{border-bottom:none;}
             <th id="th-name">動画名</th>
             <th id="th-sub">字幕</th>
             <th id="th-sum">要約</th>
-            <th id="th-tag">タグ</th>
+            <th id="th-tag"><span data-i18n="col_tag">短片與標籤</span></th>
             <th id="th-action" width="90">操作</th>
           </tr>
         </thead>
@@ -358,7 +396,7 @@ tr:last-child td{border-bottom:none;}
     <div class="pagination" id="vod-pagination"></div>
   </div>
   <div class="card" id="batch-log-card" style="display:none;">
-    <div class="card-title" data-i18n="log_title">📋 実行ログ <button class="btn btn-secondary btn-xs" style="margin-left:auto;" onclick="document.getElementById('batch-log-card').style.display='none'">✕</button></div>
+    <div class="card-title"><span data-i18n="log_title">📋 実行ログ </span><button class="btn btn-secondary btn-xs" style="margin-left:auto;" onclick="document.getElementById('batch-log-card').style.display='none'">✕</button></div>
     <div class="log-box" id="batch-log"></div>
   </div>
 </div>
@@ -394,7 +432,7 @@ tr:last-child td{border-bottom:none;}
         </div>
         <div class="form-group">
           <label data-i18n="label_display">表示名</label>
-          <input type="text" id="batch-sub-display" placeholder="例：日本語">
+          <input type="text" id="batch-sub-display" placeholder="例：日本語" data-i18n-ph="local_sub_display_ph">
         </div>
       </div>
       <div class="upload-zone" id="batch-sub-dropzone"
@@ -432,14 +470,18 @@ tr:last-child td{border-bottom:none;}
 
 <!-- ══ CPM 管理 ══ -->
 <div id="page-cpm" class="page">
-  <div class="page-title" id="page-title-cpm">📝 CPM 管理</div>
+  <div class="local-sr-only" id="page-title-cpm">CPM 管理（授權內容）</div>
+  <section class="local-cpm-intro" aria-labelledby="local-cpm-heading"><div><span class="local-cpm-kicker" data-i18n="local_cpm_kicker">內容與學習編排</span><h2 id="local-cpm-heading"></h2><p id="local-cpm-description"></p></div><button type="button" class="btn btn-secondary btn-sm" onclick="showPage('settings')" data-i18n="local_cpm_connection">設定 CPM 連線</button></section>
+  <div class="local-cpm-status" id="local-cpm-status" role="status" aria-live="polite"></div>
+  <ol class="local-cpm-workflow" id="local-cpm-workflow" aria-label="Workflow"></ol>
+  <details class="local-cpm-guide" id="local-cpm-guide"><summary><span data-i18n="local_cpm_guide">操作指南與 CSV 說明</span><small data-i18n="local_cpm_guide_hint">需要時展開，不影響日常操作</small></summary><div id="local-cpm-guide-body"></div></details>
   <div class="tabs">
-    <button class="tab-btn active" id="tab-quiz" onclick="switchTab('quiz')">🧠 <span data-i18n="tab_quiz">Quiz</span></button>
-    <button class="tab-btn" id="tab-program" onclick="switchTab('program')">📚 <span data-i18n="tab_program">Program</span></button>
-    <button class="tab-btn" id="tab-outline" onclick="switchTab('outline')">🗂️ <span data-i18n="tab_outline">Outline</span></button>
-    <button class="tab-btn" id="tab-cpmvod" onclick="switchTab('cpmvod')">🎬 <span data-i18n="tab_cpmvod">VOD</span></button>
+    <button class="tab-btn active" id="tab-cpmvod" onclick="switchTab('cpmvod')">🎬 <span data-i18n="tab_cpmvod">授權影片</span></button>
+    <button class="tab-btn" id="tab-program" onclick="switchTab('program')">📚 <span data-i18n="tab_program">課程管理</span></button>
+    <button class="tab-btn" id="tab-outline" onclick="switchTab('outline')">🗂️ <span data-i18n="tab_outline">分類階層</span></button>
+    <button class="tab-btn" id="tab-quiz" onclick="switchTab('quiz')">🧠 <span data-i18n="tab_quiz">AI 自動測驗生成</span></button>
   </div>
-  <div id="cpm-tab-quiz">
+  <div id="cpm-tab-quiz" style="display:none;">
     <div class="card">
       <div class="card-title" data-i18n="quiz_batch_title">🧠 Quiz 一括生成</div>
       <div class="btn-row" style="margin-bottom:16px;">
@@ -448,8 +490,8 @@ tr:last-child td{border-bottom:none;}
         <input type="file" id="quiz-csv-input" accept=".csv" style="display:none" onchange="handleQuizCsv(event)">
       </div>
       <div class="form-grid" style="margin-bottom:16px;">
-        <div class="form-group full"><label data-i18n="quiz_name_label">Quiz 名</label><input type="text" id="quiz-title" placeholder="例：経営戦略コース Quiz"></div>
-        <div class="form-group full"><label data-i18n="quiz_id_label">既存 Quiz ID <span style="font-weight:400;color:var(--muted);font-size:10px;" data-i18n="quiz_id_hint">（入力すると追加、空白で新規作成）</span></label><input type="text" id="quiz-existing-id" placeholder="空白 → 新規作成" style="font-family:monospace;font-size:11px;"></div>
+        <div class="form-group full"><label data-i18n="quiz_name_label">Quiz 名</label><input type="text" id="quiz-title" placeholder="例：経営戦略コース Quiz" data-i18n-ph="local_quiz_title_ph"></div>
+        <div class="form-group full"><label data-i18n="quiz_id_label">既存 Quiz ID <span style="font-weight:400;color:var(--muted);font-size:10px;" data-i18n="quiz_id_hint">（入力すると追加、空白で新規作成）</span></label><input type="text" id="quiz-existing-id" placeholder="空白 → 新規作成" style="font-family:monospace;font-size:11px;" data-i18n-ph="local_quiz_id_ph"></div>
         <div class="form-group"><label data-i18n="quiz_q_label">動画ごとの問題数</label><select id="quiz-q-per-vod"><option value="1">1問</option><option value="2" selected>2問</option><option value="3">3問</option><option value="5">5問</option><option value="10">10問</option></select></div>
         <div class="form-group"><label data-i18n="quiz_total_label">合計問題数（予定）</label><div id="quiz-total-preview" style="padding:8px 10px;background:var(--surface2);border-radius:6px;color:var(--accent2);font-size:12px;">0問</div></div>
       </div>
@@ -477,17 +519,17 @@ tr:last-child td{border-bottom:none;}
       </div>
     </div>
     <div class="card" id="quiz-log-card" style="display:none;">
-      <div class="card-title" data-i18n="log_title">📋 実行ログ <button class="btn btn-secondary btn-xs" style="margin-left:auto;" onclick="document.getElementById('quiz-log-card').style.display='none'">✕</button></div>
+      <div class="card-title"><span data-i18n="log_title">📋 実行ログ </span><button class="btn btn-secondary btn-xs" style="margin-left:auto;" onclick="document.getElementById('quiz-log-card').style.display='none'">✕</button></div>
       <div class="log-box" id="quiz-log"></div>
     </div>
   </div>
-  <div id="cpm-tab-cpmvod" style="display:none;">
+  <div id="cpm-tab-cpmvod">
     <div class="card">
       <div class="card-title" data-i18n="cpmvod_title">🎬 CPM VOD 管理</div>
       <div class="btn-row" style="margin-bottom:12px;">
         <button class="btn btn-secondary btn-sm" onclick="loadCpmVods()"><span data-i18n="btn_load">🔄 読み込み</span></button>
         <button class="btn btn-secondary btn-sm" id="cpm-vod-csv-btn" onclick="exportCpmVodCsv()"><span data-i18n="btn_csv_dl">⬇ CSV</span></button>
-        <button class="btn btn-secondary btn-sm" onclick="document.getElementById('cpm-title-csv-input').click()" title="CSV の cpm_title 列で title を上書き"><span data-i18n="btn_csv_title_overwrite">⬆ CSV で title 上書き</span></button>
+        <button class="btn btn-secondary btn-sm" onclick="document.getElementById('cpm-title-csv-input').click()" title="CSV の cpm_title 列で title を上書き" data-i18n-title="local_cpm_title_csv"><span data-i18n="btn_csv_title_overwrite">⬆ CSV で title 上書き</span></button>
         <input type="file" id="cpm-title-csv-input" accept=".csv" style="display:none" onchange="importCpmTitleCsv(event)">
         <span id="cpm-vod-count" style="font-size:11px;color:var(--muted);"></span>
       </div>
@@ -739,7 +781,7 @@ tr:last-child td{border-bottom:none;}
     <div class="form-group" style="margin-bottom:12px;"><label data-i18n="label_lang">言語</label>
       <select id="sub-upload-lang"><option value="ja-JP">日本語 (ja-JP)</option><option value="en-US">English (en-US)</option><option value="zh-TW">繁體中文 (zh-TW)</option><option value="zh-CN">简体中文 (zh-CN)</option><option value="ko-KR">한국어 (ko-KR)</option></select>
     </div>
-    <div class="form-group" style="margin-bottom:12px;"><label data-i18n="label_display">表示名</label><input type="text" id="sub-upload-display" placeholder="例：日本語"></div>
+    <div class="form-group" style="margin-bottom:12px;"><label data-i18n="label_display">表示名</label><input type="text" id="sub-upload-display" placeholder="例：日本語" data-i18n-ph="local_sub_display_ph"></div>
     <div class="upload-zone" id="sub-file-zone" onclick="document.getElementById('sub-file-input').click()" ondragover="event.preventDefault();this.classList.add('drag-over')" ondragleave="this.classList.remove('drag-over')" ondrop="handleSubFileDrop(event)">
       <input type="file" id="sub-file-input" accept=".srt,.vtt" style="display:none" onchange="handleSubFileSelect(event)">
       <span id="sub-file-name" data-i18n="sub_file_drop">クリックまたはドラッグ（.srt / .vtt）</span>
@@ -759,27 +801,27 @@ tr:last-child td{border-bottom:none;}
 <!-- Re-encode: independent of existing batch generation settings -->
 <div class="modal-bg" id="reencode-modal" style="display:none;" role="dialog" aria-modal="true" aria-labelledby="reencode-title">
   <div class="modal" style="width:640px;max-width:96vw;">
-    <div class="modal-title" id="reencode-title">🔁 VOD Re-encode / Profile 変更</div>
+    <div class="modal-title" id="reencode-title" data-i18n="local_reencode_title">🔁 VOD 重編碼／Profile 變更</div>
     <div id="reencode-scope" style="font-size:12px;color:var(--muted);margin-bottom:12px;"></div>
     <div class="form-group">
       <label>Profile Set</label>
       <select id="reencode-profile" onchange="onReencodeProfileChange()">
-        <option value="c21ca844-ad4f-42bb-8368-c32aaa4f248e">Default（システム標準）</option>
+        <option value="c21ca844-ad4f-42bb-8368-c32aaa4f248e">Default（系統預設）</option>
         <option value="2c3e4f3c-0509-4ec5-8004-05213b16767e">H.264-720P-ONLY-30fps</option>
         <option value="f1d228dd-90d1-4304-be67-f3cca72e7c11">HMN-720p-480p-360p-noDRM</option>
-        <option value="custom">Custom Profile Set ID（手動入力）</option>
+        <option value="custom">Custom Profile Set ID（手動輸入）</option>
       </select>
     </div>
     <div class="form-group" id="reencode-custom-wrap" style="display:none;margin-top:10px;">
       <label>Profile Set ID</label>
       <input id="reencode-custom" type="text" placeholder="xxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxxxxxx" oninput="clearReencodePreview()" autocomplete="off" spellcheck="false">
     </div>
-    <p style="font-size:11px;color:var(--yellow);margin:12px 0;">⚠️ 既存 VOD に新しいエンコードジョブを作成します。配信切替・字幕・DRM への影響はバックエンド仕様に依存します。まず QA で確認してください。</p>
+    <p data-i18n="local_reencode_warning" style="font-size:11px;color:var(--yellow);margin:12px 0;">⚠️ 既存 VOD に新しいエンコードジョブを作成します。配信切替・字幕・DRM への影響はバックエンド仕様に依存します。まず QA で確認してください。</p>
     <div id="reencode-preview" style="font-size:12px;margin:10px 0;max-height:240px;overflow-y:auto;"></div>
     <div class="btn-row">
-      <button class="btn btn-secondary" id="reencode-check" onclick="prepareReencode()">🔍 Profile / VOD 検証</button>
-      <button class="btn btn-primary" id="reencode-submit" onclick="executeReencode()" disabled>🚀 Re-encode 実行</button>
-      <button class="btn btn-secondary" id="reencode-close" onclick="closeReencodeModal()">閉じる</button>
+      <button class="btn btn-secondary" id="reencode-check" onclick="prepareReencode()" data-i18n="local_reencode_check">🔍 驗證 Profile／VOD</button>
+      <button class="btn btn-primary" id="reencode-submit" onclick="executeReencode()" data-i18n="local_reencode_run" disabled>🚀 執行重編碼</button>
+      <button class="btn btn-secondary" id="reencode-close" onclick="closeReencodeModal()" data-i18n="local_close">關閉</button>
     </div>
     <div class="log-box" id="reencode-log" style="display:none;margin-top:14px;max-height:210px;" aria-live="polite"></div>
   </div>
@@ -795,13 +837,13 @@ const I18N = {
     filter_loading:(done,total)=>`載入狀態中（${done}/${total}）...`,
     filter_result:n=>`未完成 ${n} 筆`,
     batch_selected:n=>`已選 ${n} 筆`,
-    batch_subtitle:'字幕生成', batch_translate:'字幕翻譯', batch_summary:'摘要生成', batch_tag:'標記生成',
+    batch_subtitle:'字幕生成', batch_translate:'字幕翻譯', batch_summary:'摘要生成', batch_tag:'生成 Tag',
     batch_run:'🚀 執行', btn_delete:'🗑 刪除', btn_deselect:'✕ 取消',
     btn_refresh:'🔄 更新', btn_csv_dl:'⬇ CSV', btn_csv_import:'⬆ CSV 改名',
-    col_name:'影片名稱', col_sub:'字幕', col_sum:'摘要', col_tag:'標記', col_action:'操作',
+    col_name:'影片名稱', col_sub:'字幕', col_sum:'摘要', col_tag:'短片與標籤', col_action:'操作',
     loading:'載入中...', no_vod:'按「更新」載入影片', no_vod_found:'沒有影片',
     settings_title:'⚙️ 設定', nav_vods_title:'🎬 影片管理', nav_subtitles_title:'📄 字幕管理', nav_cpm_title:'📝 CPM 管理', api_title:'API 認證資訊（主要連線）',
-    api_hint:'儀表板幾乎所有功能都是對這個連線目標讀寫。QA 或 Prod 都可以填，由 Base URL 決定。只有「Prod → QA 全同步」這個功能，需要這個主要連線是 QA。',
+    api_hint:'內部試行版：Production 僅允許讀取，請使用唯讀 token。QA 寫入需先確認 HTTPS QA Base URL、token 與 Org ID，再勾選本頁的 QA 寫入授權。Token 不會持久保存。',
     token_label:'BV API Token', org_label:'Org ID', site_label:'CPM Site ID',
     lang_label:'預設字幕語言', baseurl_label:'API Base URL',
     batch_title:'批次設定', sum_format_label:'摘要格式', sum_type_label:'摘要類型', sum_length_label:'摘要長度',
@@ -836,9 +878,9 @@ const I18N = {
     log_trans_skip:'  ⏭ 翻譯跳過（無字幕）',
     log_sum_ok:(n)=>`  ✅ 摘要 觸發 (${n} 筆)`,
     log_sum_skip:'  ⏭ 摘要跳過（無字幕）',
-    log_tag_ok:'  ✅ 標記 觸發',
-    log_tag_skip:(s)=>`  ⚠️ 標記跳過（status=${s}）`,
-    log_tag_none:'  ⏭ 標記跳過（無字幕）',
+    log_tag_ok:'  ✅ Tag 觸發',
+    log_tag_skip:(s)=>`  ⚠️ Tag 跳過（status=${s}）`,
+    log_tag_none:'  ⏭ Tag 跳過（無字幕）',
     log_batch_done:(ok,fail)=>`🏁 完成：成功 ${ok} / 失敗 ${fail}`,
     log_csv_start:(n)=>`▶ CSV 改名開始：${n} 筆`,
     log_csv_done:(ok,fail)=>`🏁 完成：成功 ${ok} / 失敗 ${fail}`,
@@ -848,7 +890,7 @@ const I18N = {
     sum_fill:'補足',
     tab_outline:'🗂️ Outline', tab_cpmvod:'🎬 VOD',
     // 字幕管理
-    btn_batch_upload:'📄 批量上傳', btn_zip:'📥 ZIP 下載',
+    btn_batch_upload:'📄 批量上傳',
     batch_sub_title:'📄 批量字幕上傳（自動比對影片名稱）',
     batch_sub_drop:'📄 點擊或拖曳（多個 .srt / .vtt）',
     batch_sub_match_hint:'比對檔名與影片名稱自動配對',
@@ -894,7 +936,7 @@ const I18N = {
     btn_test_prod:'🔗 測試 Prod 連線',
     btn_unpublish:'⏸ 取消公開',
     btn_vod_match:'🔎 VOD 比對',
-    cert_apply_settings_hint:'比對既有 cert-template 的名稱與 Program 標題，自動設定 Template ID（不會重新建立範本）。可用「⬇ 証明書テンプレートID一覧CSV」下載 name→template_id 對照表。Program CSV 加上 cert_template_id / cert_issuer_id / cert_enabled / cert_threshold 欄位，執行「📋 Program 情報のみ」時會一併套用證書設定（沒填欄位就維持現狀）。',
+    cert_apply_settings_hint:'比對既有 cert-template 的名稱與 Program 標題，自動設定 Template ID（不會重新建立範本）。可用「⬇ 證書範本 ID 清單 CSV」下載 name→template_id 對照表。Program CSV 加上 cert_template_id / cert_issuer_id / cert_enabled / cert_threshold 欄位，執行「📋 僅 Program 資訊」時會一併套用證書設定（沒填欄位就維持現狀）。',
     cert_auto_apply_hint:'會比對 CSV 的「name」欄跟 Program 清單的標題。請先在「Program 清單・批次刪除」卡片裡載入清單，Issuer ID、合格閾值也請在那裡先設定。',
     cert_auto_apply_label:'把建立好的 Template ID，自動套用到同名 Program 的證書設定（啟用 + 設定 Template ID）',
     cert_batch_desc:'Logo・Background 可以全部範本共用同一張。只有 Badge 每個範本不同，用 CSV 的檔名去比對。',
@@ -922,7 +964,7 @@ const I18N = {
     full_sync_desc:'請先確認 VOD 已上傳到 QA CMS 再執行。<br>會自動依序執行：② CPM VOD 追加 → ③ Program 建立 → ④ Arrangement 補完 → ⑤ Outline 同步 → ⑥ Thumbnail 同步。',
     full_sync_log_title:'🚀 全同步 Log',
     full_sync_title:'🚀 Prod → QA 全同步',
-    full_sync_warn:'⚠️ 請務必確認設定裡的 Base URL 是 <b>QA</b>（api.one-qa.kkstream.io）。如果還是 Prod URL 就執行，會覆蓋 Prod 的資料。',
+    full_sync_warn:'⚠️ 全同步的寫入目標固定為 <b>QA</b>（api.one-qa.blendvision.io）。Production 僅供讀取；未確認 QA 寫入或環境不符時，請求會被阻擋。',
     issuer_id_common_label:'Issuer ID（全部共用）',
     lang_colon:'語言：',
     log_title_plain:'Log',
@@ -942,7 +984,7 @@ const I18N = {
     prod_conn_title:'🔄 比較用次要連線',
     prod_org_label:'Prod Org ID',
     prod_site_label:'Prod CPM Site ID',
-    prod_token_label:'Prod API Token',
+    prod_token_label:'Prod API Token（唯讀）',
     prog_list_title:'📋 Program 清單・批次刪除',
     quiz_batch_title:'🧠 Quiz 批次生成',
     quiz_csv_preview_title:'📋 Quiz CSV 預覽',
@@ -989,7 +1031,7 @@ const I18N = {
     col_name:'動画名', col_sub:'字幕', col_sum:'要約', col_tag:'タグ', col_action:'操作',
     loading:'読み込み中...', no_vod:'「更新」を押して読み込んでください', no_vod_found:'動画がありません',
     settings_title:'⚙️ 設定', nav_vods_title:'🎬 動画管理', nav_subtitles_title:'📄 字幕管理', nav_cpm_title:'📝 CPM 管理', api_title:'API 認証情報（メイン接続先）',
-    api_hint:'ダッシュボードのほぼ全機能はこの接続先に対して読み書きします。QA・Prod どちらを指定しても構いません（Base URL で決まります）。「Prod → QA 全同期」機能だけは、このメイン接続先が QA である必要があります。',
+    api_hint:'内部試行版：Production は読み取り専用です。読み取り専用 token を使用してください。QA 書き込みには HTTPS QA Base URL、token、Org ID と、このページでの明示的な承認が必要です。Token は永続保存しません。',
     token_label:'BV API Token', org_label:'Org ID', site_label:'CPM Site ID',
     lang_label:'デフォルト字幕言語', baseurl_label:'API Base URL',
     batch_title:'バッチ設定', sum_format_label:'要約フォーマット', sum_type_label:'要約タイプ', sum_length_label:'要約長さ',
@@ -1034,7 +1076,7 @@ const I18N = {
     confirm_delete:(n)=>`${n}件を削除しますか？この操作は取り消せません。`,
     sum_fill:'補足',
     tab_outline:'🗂️ Outline', tab_cpmvod:'🎬 VOD',
-    btn_batch_upload:'📄 一括アップロード', btn_zip:'📥 ZIP ダウンロード',
+    btn_batch_upload:'📄 一括アップロード',
     batch_sub_title:'📄 字幕一括アップロード（動画名を自動マッチング）',
     batch_sub_drop:'📄 クリックまたはドラッグ（複数 .srt / .vtt）',
     batch_sub_match_hint:'ファイル名と動画名を比較して自動マッチング',
@@ -1107,7 +1149,7 @@ const I18N = {
     full_sync_desc:'VOD が QA CMS にアップロード済みであることを確認してから実行してください。<br>② CPM VOD 追加 → ③ Program 作成 → ④ Arrangement 補完 → ⑤ Outline 同期 → ⑥ Thumbnail 同期 を自動実行します。',
     full_sync_log_title:'🚀 全同期ログ',
     full_sync_title:'🚀 Prod → QA 全同期',
-    full_sync_warn:'⚠️ 設定の Base URL が <b>QA</b>（api.one-qa.kkstream.io）になっていることを必ず確認してください。Prod URL のまま実行すると Prod のデータが上書きされます。',
+    full_sync_warn:'⚠️ 全同期の書き込み先は <b>QA</b>（api.one-qa.blendvision.io）固定です。Production は読み取り専用です。QA 承認がない場合や環境が一致しない場合、書き込みをブロックします。',
     issuer_id_common_label:'Issuer ID（全件共通）',
     lang_colon:'語言：',
     log_title_plain:'ログ',
@@ -1127,7 +1169,7 @@ const I18N = {
     prod_conn_title:'🔄 比較用サブ接続先',
     prod_org_label:'Prod Org ID',
     prod_site_label:'Prod CPM Site ID',
-    prod_token_label:'Prod API Token',
+    prod_token_label:'Prod API Token（読み取り専用）',
     prog_list_title:'📋 Program 一覧・バッチ削除',
     quiz_batch_title:'🧠 Quiz 一括生成',
     quiz_csv_preview_title:'📋 Quiz CSV プレビュー',
@@ -1162,7 +1204,7 @@ const I18N = {
     vod_search_ph:'🔍 動画名を検索...',
   }
 };
-let currentLang = localStorage.getItem('bv_ui_lang') || 'zh';
+let currentLang = (()=>{try{return localStorage.getItem('bv_ui_lang')==='ja'?'ja':'zh';}catch{return 'zh';}})();
 function t(key, ...args){
   const v = I18N[currentLang]?.[key] || I18N['zh']?.[key] || key;
   return typeof v === 'function' ? v(...args) : v;
@@ -1170,6 +1212,7 @@ function t(key, ...args){
 function setLang(lang){
   currentLang = lang;
   localStorage.setItem('bv_ui_lang', lang);
+  window.BVPilot.renderStatus();
   applyLang();
   // 現在表示中のページのテーブルを再描画
   const activePage = document.querySelector('.page.active')?.id;
@@ -1213,7 +1256,7 @@ function applyLang(){
 // ════ CONFIG ════════════════════════════════════════════
 const BASE = () => cfg('base_url') || 'https://api.one.blendvision.com';
 const HDR = () => ({ 'Content-Type':'application/json', 'Authorization':`Bearer ${cfg('token')}`, 'x-bv-org-id':cfg('org_id') });
-function cfg(k){ return localStorage.getItem('bv_'+k)||''; }
+function cfg(k){ return window.BVPilot.config(k); }
 
 // 文字列類似度（0〜1）- Levenshtein ベース
 function strSimilarity(a, b){
@@ -1244,18 +1287,22 @@ function fuzzyFindInMap(map, searchKey, threshold=0.8){
   }
   return best;
 }
-function setCfg(k,v){ localStorage.setItem('bv_'+k,v); }
+function setCfg(k,v){ window.BVPilot.setConfig(k,v); }
 
 const SETTINGS_KEYS = ['token','org_id','site_id','lang','base_url','sum_format','sum_type','sum_length','prod_token','prod_org_id','prod_site_id'];
 const SETTINGS_IDS  = ['s-token','s-org-id','s-site-id','s-lang','s-base-url','s-sum-format','s-sum-type','s-sum-length','s-prod-token','s-prod-org-id','s-prod-site-id'];
 
 function saveSettings(){
+  const allowQaWrites = document.getElementById('pilot-qa-confirm')?.checked === true;
   SETTINGS_KEYS.forEach((k,i)=>{ const el=document.getElementById(SETTINGS_IDS[i]); if(el) setCfg(k,el.value.trim()); });
-  toast('設定を保存しました','success');
+  try { window.BVPilot.configureQaWrites(allowQaWrites); }
+  catch(e) { toast(e.message,'error'); updateEnvBadge(); return; }
+  toast(window.BVPilot.credentialNotice(),'success');
   updateEnvBadge();
 }
 function loadSettings(){
   SETTINGS_KEYS.forEach((k,i)=>{ const v=cfg(k); const el=document.getElementById(SETTINGS_IDS[i]); if(v&&el) el.value=v; });
+  window.BVPilot.renderStatus();
   updateEnvBadge();
 }
 // Base URL の文字列から QA か Prod かを判定して、設定画面と左サイドバーの両方にバッジで表示する（あくまで目安。最終判断はURL自体で行うこと）
@@ -6858,5 +6905,13 @@ async function executeReencode(){
 loadSettings();
 applyLang();
 </script>
+<script src="assets/profile-model.js?v=20261221-media-finish"></script>
+<script src="assets/legacy-i18n.js?v=20261221-media-finish"></script>
+<script src="assets/local-ui.js?v=20261221-media-finish"></script>
+<script src="assets/cpm-ui.js?v=20261221-media-finish"></script>
+<script src="assets/media-ui.js?v=20261221-media-finish"></script>
+<script src="assets/completion-scanner.js?v=20261221-media-finish"></script>
+<script src="assets/completion-model.js?v=20261221-media-finish"></script>
+<script src="assets/completion-ui.js?v=20261221-media-finish"></script>
 </body>
 </html>

@@ -1,0 +1,18 @@
+const assert=require('node:assert/strict'),fs=require('node:fs');let checks=0;
+const check=(value,message)=>{assert.ok(value,message);checks++;};
+const html=fs.readFileSync('index.html','utf8'),css=fs.readFileSync('assets/readability-ui.css','utf8'),ui=fs.readFileSync('assets/local-ui.js','utf8');
+check(html.includes('assets/readability-ui.css')&&html.indexOf('assets/readability-ui.css')>html.indexOf('assets/cpm-ui.css'),'Readability layer is loaded after existing presentation styles');
+check(!html.includes('var(--surface1)'),'Undefined certificate surface is removed from markup');
+check(html.includes('class="local-certificate-dialog"')&&html.includes('aria-labelledby="local-certificate-heading"'),'Certificate has a styled accessible panel');
+check(css.includes('--surface1:var(--surface)')&&css.includes('background:#fff!important'),'Dialogs have a solid surface and legacy alias');
+check(ui.includes("text('local-target-name',p.name)")&&ui.includes("text('local-org-context',words.org"),'Saved name is primary and actual Org ID remains secondary');
+check(ui.includes("text('local-header-target',(p.env==='qa'?'QA':'Production')+' · '+p.name)"),'Sticky header no longer uses opaque IDs as its main identity');
+check(ui.includes('nativeOpen.apply(this,args)')&&ui.includes('nativeClose.apply(this,args)'),'Certificate wrappers retain original handlers');
+check(ui.includes("if(event.key==='Escape')")&&ui.includes('panel.focus')&&ui.includes('if(opener||dialog.style.display'),'Certificate focus, cancellation and context cleanup are available');
+check(!/\b(?:bvGet|bvPost|bvPut|bvDel|cpmGet|cpmPost|cpmPut|fetch)\s*\(/.test(ui.slice(ui.indexOf('  function installCertificateDialog'),ui.indexOf('  function installNetworkNotice'))),'Presentation dialog wrapper makes no API calls');
+check(css.includes('#local-org-context{position:static;display:block')&&css.includes('clip:auto'),'Secondary Org ID is no longer visually clipped');
+check(css.includes('#local-target-name{font-family:var(--font);font-size:20px')&&css.includes('#local-context-missing,#local-compare-context{font-size:14px'),'Context hierarchy has readable sizes');
+check(css.includes('max-height:calc(100dvh - 24px)')&&css.includes('overflow-y:auto'),'Dialogs fit short mobile screens');
+check(css.includes(':focus-visible')&&css.includes('prefers-reduced-motion'),'Focus and reduced motion are supported');
+check(css.includes('.btn:disabled')&&css.includes('opacity:1!important'),'Disabled controls remain readable without enabling actions');
+console.log(`Validated ${checks} typography, named context, solid certificate panel and presentation-only checks. No API calls.`);

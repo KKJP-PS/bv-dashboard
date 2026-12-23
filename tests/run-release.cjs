@@ -1,0 +1,3 @@
+const {spawnSync}=require('node:child_process');const path=require('node:path');const root=path.resolve(__dirname,'..');
+for(const name of ["validate-static.mjs", "validate-core.mjs", "validate-endpoint.cjs", "validate-readability.cjs", "validate-settings.cjs", "validate-cpm.cjs", "validate-media.cjs", "validate-context.cjs", "validate-completion.cjs", "validate-scanner.cjs", "validate-local.cjs", "validate-pilot-safety.mjs"]) {const r=spawnSync(process.execPath,[path.join(__dirname,name)],{cwd:root,stdio:'inherit'});if(r.status!==0)process.exit(r.status||1);}
+console.log('All release runtime checks passed; mocked transports only.');

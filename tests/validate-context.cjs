@@ -1,0 +1,15 @@
+const assert=require('node:assert/strict'),fs=require('node:fs'),path=require('node:path');let checks=0;const check=(value,message)=>{assert.ok(value,message);checks++;};
+const root=path.resolve(__dirname,'..'),html=fs.readFileSync(path.join(root,'index.html'),'utf8'),ui=fs.readFileSync(path.join(root,'assets/local-ui.js'),'utf8'),cpm=fs.readFileSync(path.join(root,'assets/cpm-ui.js'),'utf8'),css=fs.readFileSync(path.join(root,'assets/local-ui.css'),'utf8');
+for(const id of ['local-target-context','local-target-label','local-target-name','local-target-profile','local-site-context','local-context-missing','local-compare-context','local-context-setup','local-cpm-nav-compare'])check(html.includes('id="'+id+'"'),'Missing context control: '+id);
+check(ui.includes("local_personal:'組織/API設定'")&&ui.includes("local_personal:'組織・API設定'"),'Settings names are not localized');
+check(cpm.includes("nav_cpm:'CPM管理'")&&!cpm.includes("nav_cpm:'CPM管理（"),'CPM navigation has a suffix');
+check(html.includes("data-local-cpm-nav=\"compare\" onclick=\"showPage('compare')\""),'Comparison must remain a guarded CPM child');
+check(!html.includes('<div class="nav-item" onclick="showPage(\'compare\')">'),'Comparison remains primary navigation');
+check(cpm.includes('inWorkspace=onCpm||onCompare')&&cpm.includes("compare.setAttribute('aria-current','page')"),'Comparison does not retain CPM navigation state');
+check(ui.includes('function renderTargetContext()')&&ui.includes("text('local-target-name',p.name)"),'Active identity is not derived from the saved profile');
+check(ui.includes("if(!tokens.get(p.id))missing.push(words.token)")&&ui.includes('if(needsSite&&!p.siteId)missing.push(words.site)'),'Missing token obscures missing CPM Site');
+check(ui.includes('連線修改尚未儲存')&&ui.includes('draftChanged()'),'Unsaved organization identity is not marked');
+check(ui.includes('自行命名')&&ui.includes('API で確認した組織名ではありません'),'Profile name is misrepresented as verified organization identity');
+check(ui.includes('prodMissing.push(words.org)')&&ui.includes('prodMissing.push(words.site)'),'Comparison does not identify secondary missing fields');
+check(css.includes('#local-target-context[data-env=prod]')&&css.includes('#local-target-name')&&css.includes('overflow-wrap:anywhere'),'Organization target lacks environment or full-ID layout');
+console.log(`Validated ${checks} navigation names, comparison placement, saved organization identity and missing-credential checks. No API calls.`);
