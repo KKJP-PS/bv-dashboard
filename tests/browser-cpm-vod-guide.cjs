@@ -18,14 +18,14 @@ const server=http.createServer((req,res)=>{const pathname=decodeURIComponent(new
   await page.locator('[data-ux-sop="cpm/cpmvod"]').click();await page.locator('.cvg-guide').waitFor();
   check(await page.locator('#local-cpm-guide').evaluate(el=>el.open),'Home licensed-video SOP opens collapsible guide');
   check(await page.locator('.cvg-guide').count()===1,'Single guide instance');
-  for(const [method,expected]of [['A',4],['B',4],['C',7]])check(await page.locator('.cvg-method[data-method="'+method+'"] .cvg-steps>li').count()===expected,'Complete method '+method+' steps');
-  check((await page.locator('.cvg-method[data-method="A"]').innerText()).includes('建議優先嘗試')&&(await page.locator('.cvg-method[data-method="A"]').innerText()).includes('可改用方法 C'),'Direct sync recommended with CSV fallback');
+  for(const [method,expected]of [['A',4],['B',4],['C',8]])check(await page.locator('.cvg-method[data-method="'+method+'"] .cvg-steps>li').count()===expected,'Complete method '+method+' steps');
+  check((await page.locator('.cvg-method[data-method="A"]').innerText()).includes('建議優先嘗試')&&(await page.locator('.cvg-method[data-method="A"]').innerText()).includes('改用方法 C'),'Direct sync recommended with CSV fallback');
   check((await page.locator('.cvg-method[data-method="C"]').innerText()).includes('vod_name')&&(await page.locator('.cvg-method[data-method="C"]').innerText()).includes('以 CSV 更新授權影片標題'),'CSV column and actual Chinese button explained');
   check(await page.locator('.cvg-copy-diagram[role="img"]').count()===1&&await page.locator('.cvg-copy-diagram').getAttribute('aria-label'),'Accessible inline illustration');
   check(await page.locator('.cvg-csv-example th[scope="col"]').count()===5&&await page.locator('.cvg-csv-example th[scope="row"]').count()===2,'Before/after CSV has accessible headers');
   const rows=await page.locator('.cvg-csv-example tbody tr').evaluateAll(els=>els.map(el=>Array.from(el.querySelectorAll('td'),td=>td.textContent)));
   check(rows[0][0]===rows[1][0]&&rows[0][1]===rows[1][1]&&rows[0][3]===rows[1][3]&&rows[0][2]!==rows[1][2],'CSV illustration changes only cpm_title, preserves ID mapping');
-  check(await page.locator('.cvg-csv-warning li').count()===3&&await page.locator('.cvg-checks>li').count()===3,'All CSV precautions and completion checks');
+  check(await page.locator('.cvg-csv-warning li').count()===4&&await page.locator('.cvg-checks>li').count()===3,'All CSV precautions and completion checks');
   check(await page.locator('#cvg-visibility>.cvg-steps>li').count()===4&&(await page.locator('#cvg-visibility').innerText()).includes('選取範圍及環境'),'All publication steps and risk warning');
   check(!(await page.locator('#local-cpm-guide-body').innerText()).includes('之後可在這裡加入'),'Illustrations replace obsolete placeholder');
   check(await page.locator('#ux-cpm-references a').count()===3,'Existing reference section preserved');
@@ -45,7 +45,7 @@ const server=http.createServer((req,res)=>{const pathname=decodeURIComponent(new
    for(const tab of ['program','outline','quiz','cpmvod']){
     await page.locator('#tab-'+tab).click();await page.waitForFunction(value=>BVCpmUI.activeTab()===value,tab);
     if(tab==='cpmvod'){await page.locator('.cvg-guide').waitFor();check(await page.locator('.cvg-guide').count()===1,language+' guide restored on return');}
-    else{await page.waitForFunction(()=>!document.querySelector('.cvg-guide'));check(await page.locator('#local-cpm-guide-body ol').count()===1,language+' original '+tab+' guide retained');}
+    else{await page.waitForFunction(()=>!document.querySelector('.cvg-guide[data-locale]'));check(await page.locator('.sop-module[data-sop-tab="'+tab+'"]').count()===1,language+' full '+tab+' SOP retained');}
    }
   }
   for(let i=0;i<6;i++){await page.evaluate(()=>showPage('home'));await page.locator('[data-ux-sop="cpm/cpmvod"]').click();await page.locator('.cvg-guide').waitFor();}

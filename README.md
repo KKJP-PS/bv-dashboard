@@ -19,7 +19,7 @@ Unified video/subtitle list, CPM management, Chinese/Japanese UI, cancellable fu
 
 ## Release and rollback
 
-The main-branch Pages workflow builds only the 27 allowlisted website/guide/vendor files, `release.json` and `.nojekyll`. Old tools, repository documents, tests, logs and screenshots are excluded from the published artifact. Existing repository files are retained, not deleted.
+The main-branch Pages workflow builds only the 32 allowlisted website/guide/vendor files, `release.json` and `.nojekyll`. Old tools, repository documents, tests, logs and screenshots are excluded from the published artifact. Existing repository files are retained, not deleted.
 
 The pre-2.0 website is preserved by tag **`bv-dashboard-v1-before-2.0-2026-12-23`**. `release-source.json` records its commit and index checksum. This is a source backup, not a separate deployed old-version website.
 
@@ -62,3 +62,18 @@ This presentation-only adapter replaces the licensed-video guide body after nati
 Offline validation: `node tests/run-release.cjs`, `node tests/validate-workflow.cjs`, `node tests/validate-public.mjs`. Disposable Chrome validation: `tests/browser-ux.cjs`, `tests/browser-production.cjs`, `tests/browser-cpm-vod-guide.cjs` (requires Playwright and Chrome; all BV transports mocked or blocked).
 
 Name-management entrances: the loaded-list synchronization button uses the existing guarded `batchUpdateCpmTitlesFromTable`; the individual editor uses the existing `cpmVodUpdateTitle` with the new title and original visibility. Both go through the existing context lock and Production/QA approval. No CPM payload or business-handler body is changed. Synchronization covers the currently loaded mismatched-name records, not just checked records.
+
+
+## Continued CPM SOP / safety optimization — December 24, 2026 (local, not deployed)
+
+The five Home entrances open the existing VOD floating guide or the four collapsible CPM guides: licensed videos, Program, Outline and Quiz. The standalone manual is now FAQ, with links back to one source for each SOP.
+
+- Licensed-video name sync, single rename, CSV title import and visibility updates use native commands and unchanged payloads. Result cards distinguish API acknowledgement, failed requests, re-query confirmation and unconfirmed work. CSV partial-success logs cannot reliably identify each successful ID, so those records remain unconfirmed rather than guessed.
+- Program SOP describes the actual blank-field/title-matching behavior, omitted payload fields and Arrangement ID/exact/fuzzy matching. Read-only matching preview warns without changing the resolver. Re-export is a required verification step.
+- Outline read-only preflight downloads the current raw JSON, reviews a full-tree difference and requires fresh CSV/JSON backup acknowledgement. The final veto rejects omission, changed Content type/parent, missing/duplicate IDs and pruning of newly requested content. Post-write structure/type/order must match before confirmation. It does not change the native payload or implement rollback.
+- Quiz IDs are shown only from actual create responses or explicitly supplied existing IDs. Context changes clear transient result state; late responses cannot revive the previous result card.
+- Chinese/Japanese guides, safety controls and result cards remain readable at 320–1440px. Language changes do not repeat operations.
+
+Validation: all 19 offline runtime suites, workflow validation and public package checks; 351 local browser checks across five suites (118 UX, 52 Production/FAQ, 50 licensed-guide, 40 name actions, 91 SOP/safety). BV requests are mocked/blocked. No real account integration, production test writes, or remote deployment was performed. See `COMPLETION-REVIEW-2026-12-24.md` and `OUTLINE-SAFETY-REVIEW.md`.
+
+The build contains 32 static files plus `release.json` and `.nojekyll` (34 total). Tests, reports, local screenshots and tokens are excluded.
