@@ -54,7 +54,7 @@ const server=http.createServer((req,res)=>{const pathname=decodeURIComponent(new
     const open=await page.locator('#local-cpm-guide').evaluate(el=>el.open);if(!open)await page.locator('#local-cpm-guide>summary').click();
     check(await page.locator('#ux-cpm-references').count()===1&&await page.locator('#ux-cpm-references a').count()===3,language+' references persist once on '+tab);
     for(const [i,link]of (await page.locator('#ux-cpm-references a').all()).entries())check(await link.getAttribute('href')===refUrls[i]&&await link.getAttribute('target')==='_blank'&&(await link.getAttribute('rel')).includes('noopener'),language+' exact safe reference '+i+' on '+tab);
-    check(tab==='cpmvod'?await page.locator('.cvg-guide').count()===1:await page.locator('#local-cpm-guide-body ol').count()===1,language+' appropriate CPM guide preserved on '+tab);
+    check(tab==='cpmvod'?await page.locator('.cvg-guide').count()===1:await page.locator('.sop-module').count()===1,language+' appropriate CPM guide preserved on '+tab);
    }
   }
   await page.getByRole('button',{name:'繁中',exact:true}).click();await page.evaluate(()=>showPage('settings'));

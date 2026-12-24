@@ -84,8 +84,8 @@ const server=http.createServer((req,res)=>{const pathname=decodeURIComponent(new
   check(await page.evaluate(()=>window.testResult)==='ProductionWriteCancelled','Navigating away cancels a pending direct production command');
   check(writes().length===2,'Cancelled direct requests did not add writes');
   await page.setViewportSize({width:1440,height:1000});await page.evaluate(()=>showPage('settings'));check((await page.locator('label[for="local-profile-name"]>span').innerText())==='Org 名','Japanese Org 名 label present');
-  const before=requests.length;await page.goto(base+'user-guide.html');check(await page.locator('h1').innerText().then(s=>s.includes('利用ガイド')),'Guide has Japanese and Chinese content');
-  for(const img of await page.locator('figure img').all())check(await img.evaluate(el=>el.complete&&el.naturalWidth>0),'Guide image loads');
+  const before=requests.length;await page.goto(base+'user-guide.html');check(await page.locator('h1').innerText().then(s=>s.includes('FAQ')),'FAQ has Japanese and Chinese content');
+  for(const img of await page.locator('figure img').all()){await img.evaluate(el=>{const detail=el.closest('details');if(detail)detail.open=true;});await img.scrollIntoViewIfNeeded();await img.evaluate(el=>el.complete&&el.naturalWidth>0?Promise.resolve():new Promise((resolve,reject)=>{el.onload=resolve;el.onerror=reject;}));check(await img.evaluate(el=>el.complete&&el.naturalWidth>0),'FAQ image loads on expansion');}
   check(requests.length===before,'Guide sends no BV API requests');
   if(errors.length)console.error('Browser errors:',errors);
   check(errors.length===0,'No uncaught browser errors');check(unexpected.length===0,'No unexpected external destination');

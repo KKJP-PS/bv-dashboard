@@ -5,7 +5,7 @@ import { dirname, resolve } from 'node:path';
 import { execFileSync } from 'node:child_process';
 import { fileURLToPath } from 'node:url';
 
-export const siteFiles = ['index.html',
+export const siteFiles = ['index.html', 'assets/cpm-review-model.js', 'assets/cpm-sop.js', 'assets/cpm-review-ui.js', 'assets/cpm-operation-results.js', 'assets/cpm-review.css',
   'assets/navigation-ui.js', 'assets/navigation-ui.css', 'assets/cpm-vod-guide.js', 'assets/cpm-vod-guide.css', 'assets/cpm-vod-actions.js', 'assets/cpm-vod-actions.css', 'assets/pilot-safety.js', 'assets/profile-model.js', 'assets/legacy-i18n.js',
   'assets/local-ui.js', 'assets/local-ui.css', 'assets/readability-ui.css',
   'assets/cpm-ui.js', 'assets/cpm-ui.css', 'assets/media-ui.js', 'assets/media-ui.css',

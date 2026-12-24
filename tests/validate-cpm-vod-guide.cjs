@@ -2,7 +2,7 @@ const assert=require('node:assert/strict'),fs=require('node:fs'),vm=require('nod
 const js=fs.readFileSync('assets/cpm-vod-guide.js','utf8'),css=fs.readFileSync('assets/cpm-vod-guide.css','utf8'),html=fs.readFileSync('index.html','utf8');
 function check(v,label){assert.ok(v,label);n++;}
 new vm.Script(js);n++;
-for(const term of ['Content Provider Management','UUID','VOD 名稱同步至 CPM','方法 A：直接同步','方法 B：單筆修改','方法 C：CSV 批次改名','cpm_title','vod_name','⬆ CSV で title 上書き','Excel 或 Google Sheets','建議保留原始 CSV 作為備份','避免重複送出相同請求','① 同步 VOD 與 CPM 影片名稱','② 批次上架／下架','③ 操作完成後的確認','Production 每次操作的雙重確認保持不變','ライセンス動画','同じリクエストを重複送信せず'])check(js.includes(term),'Requested bilingual prose '+term);
+for(const term of ['Content Provider Management','UUID','VOD 名稱同步至 CPM','方法 A：一鍵同步','方法 B：單筆修改','方法 C：CSV 批次改名','cpm_title','vod_name','⬆ CSV で title 上書き','Excel 或 Google Sheets','建議保留原始 CSV 作為備份','避免重複送出相同請求','3.1 名稱同步','3.2 批次公開／非公開','操作完成後的確認','Production 每次操作的雙重確認保持不變','ライセンス動画','同じリクエストを重複送信せず'])check(js.includes(term),'Requested bilingual prose '+term);
 check(js.includes("global.BVCpmUI?.activeTab() !== 'cpmvod'"),'Only licensed-video SOP is replaced');
 check(js.includes('body.firstElementChild.dataset.locale === language'),'Idempotent render avoids observer loop');
 check(js.includes('observe(body, {childList: true})')&&js.includes("attributeFilter: ['lang']"),'Native tab/locale changes trigger latest guidance');

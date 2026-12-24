@@ -6,8 +6,8 @@
 <meta name="referrer" content="no-referrer">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>BV Dashboard · Local Preview</title>
-<script src="assets/pilot-safety.js?v=20261223-licensed-guide-ux"></script>
-<script src="assets/vendor/jszip-3.10.1.min.js?v=20261223-licensed-guide-ux"></script>
+<script src="assets/pilot-safety.js?v=20261224-cpm-sop-review"></script>
+<script src="assets/vendor/jszip-3.10.1.min.js?v=20261224-cpm-sop-review"></script>
 <style>
 :root {
   --bg:#0f1117;--surface:#1a1d27;--surface2:#222536;--surface3:#2a2e42;
@@ -89,13 +89,14 @@ tr:last-child td{border-bottom:none;}
 .progress-bar{height:100%;background:var(--accent);border-radius:20px;transition:width .3s;}
 .rename-input{background:var(--surface2);border:1px solid var(--accent);border-radius:4px;color:var(--text);padding:3px 6px;font-size:12px;font-family:var(--font);width:100%;}
 </style>
-<link rel="stylesheet" href="assets/local-ui.css?v=20261223-licensed-guide-ux">
-<link rel="stylesheet" href="assets/media-ui.css?v=20261223-licensed-guide-ux">
-<link rel="stylesheet" href="assets/cpm-ui.css?v=20261223-licensed-guide-ux">
-<link rel="stylesheet" href="assets/readability-ui.css?v=20261223-licensed-guide-ux">
-<link rel="stylesheet" href="assets/navigation-ui.css?v=20261223-licensed-guide-ux">
-<link rel="stylesheet" href="assets/cpm-vod-guide.css?v=20261223-licensed-guide-ux">
-<link rel="stylesheet" href="assets/cpm-vod-actions.css?v=20261223-licensed-guide-ux">
+<link rel="stylesheet" href="assets/local-ui.css?v=20261224-cpm-sop-review">
+<link rel="stylesheet" href="assets/media-ui.css?v=20261224-cpm-sop-review">
+<link rel="stylesheet" href="assets/cpm-ui.css?v=20261224-cpm-sop-review">
+<link rel="stylesheet" href="assets/readability-ui.css?v=20261224-cpm-sop-review">
+<link rel="stylesheet" href="assets/navigation-ui.css?v=20261224-cpm-sop-review">
+<link rel="stylesheet" href="assets/cpm-vod-guide.css?v=20261224-cpm-sop-review">
+<link rel="stylesheet" href="assets/cpm-vod-actions.css?v=20261224-cpm-sop-review">
+<link rel="stylesheet" href="assets/cpm-review.css?v=20261224-cpm-sop-review">
 </head>
 <body>
 
@@ -114,7 +115,7 @@ tr:last-child td{border-bottom:none;}
     <button type="button" class="local-cpm-subitem" id="local-cpm-nav-quiz" data-local-cpm-nav="quiz" onclick="showPage('cpm/quiz')"><span data-i18n="tab_quiz">AI 自動測驗生成</span></button>
     <button type="button" class="local-cpm-subitem local-cpm-compare" id="local-cpm-nav-compare" data-local-cpm-nav="compare" onclick="showPage('compare')">🔍 <span data-i18n="local_compare_nav">QA／Prod 比較</span></button>
   </div>
-  <a class="local-guide-link" href="user-guide.html" target="_blank" rel="noopener noreferrer"><span data-i18n="local_user_guide">使用說明 / 利用ガイド</span></a>
+  <a class="local-guide-link" href="user-guide.html" target="_blank" rel="noopener noreferrer"><span data-i18n="local_user_guide">FAQ / 常見問題</span></a>
   <div class="local-sidebar-footer"><span class="local-private-dot"></span><span data-i18n="local_browser_only">本機預覽 · 不會部署</span></div>
 </nav>
 
@@ -4412,6 +4413,7 @@ async function runOutlineImport(){
     if(notInCpm.length) log(`  ⚠️ QA CPM に存在しない ID: ${notInCpm.length}件 例: ${notInCpm.slice(0,3).map(c=>c.name?.substring(0,16)+'...').join('、')}`,'error');
 
     const putBody={categories};
+    await window.BVOutlineSafety.validateBeforeSend(site,outlineId,putBody); // Non-destructive preflight; payload unchanged.
     log(`  🚀 Outline PUT 実行中...`);
     console.log('[outline PUT] body=', JSON.stringify(putBody).substring(0,500));
     const r=await fetch(`${BASE()}/bv/cpm/marketplace/v1alpha1/sites/${site}/outlines/${outlineId}`,{
@@ -6909,16 +6911,20 @@ async function executeReencode(){
 loadSettings();
 applyLang();
 </script>
-<script src="assets/profile-model.js?v=20261223-licensed-guide-ux"></script>
-<script src="assets/legacy-i18n.js?v=20261223-licensed-guide-ux"></script>
-<script src="assets/local-ui.js?v=20261223-licensed-guide-ux"></script>
-<script src="assets/cpm-ui.js?v=20261223-licensed-guide-ux"></script>
-<script src="assets/media-ui.js?v=20261223-licensed-guide-ux"></script>
-<script src="assets/completion-scanner.js?v=20261223-licensed-guide-ux"></script>
-<script src="assets/completion-model.js?v=20261223-licensed-guide-ux"></script>
-<script src="assets/completion-ui.js?v=20261223-licensed-guide-ux"></script>
-<script src="assets/navigation-ui.js?v=20261223-licensed-guide-ux"></script>
-<script src="assets/cpm-vod-guide.js?v=20261223-licensed-guide-ux"></script>
-<script src="assets/cpm-vod-actions.js?v=20261223-licensed-guide-ux"></script>
+<script src="assets/profile-model.js?v=20261224-cpm-sop-review"></script>
+<script src="assets/legacy-i18n.js?v=20261224-cpm-sop-review"></script>
+<script src="assets/local-ui.js?v=20261224-cpm-sop-review"></script>
+<script src="assets/cpm-ui.js?v=20261224-cpm-sop-review"></script>
+<script src="assets/media-ui.js?v=20261224-cpm-sop-review"></script>
+<script src="assets/completion-scanner.js?v=20261224-cpm-sop-review"></script>
+<script src="assets/completion-model.js?v=20261224-cpm-sop-review"></script>
+<script src="assets/completion-ui.js?v=20261224-cpm-sop-review"></script>
+<script src="assets/navigation-ui.js?v=20261224-cpm-sop-review"></script>
+<script src="assets/cpm-vod-guide.js?v=20261224-cpm-sop-review"></script>
+<script src="assets/cpm-vod-actions.js?v=20261224-cpm-sop-review"></script>
+<script src="assets/cpm-review-model.js?v=20261224-cpm-sop-review"></script>
+<script src="assets/cpm-sop.js?v=20261224-cpm-sop-review"></script>
+<script src="assets/cpm-review-ui.js?v=20261224-cpm-sop-review"></script>
+<script src="assets/cpm-operation-results.js?v=20261224-cpm-sop-review"></script>
 </body>
 </html>
